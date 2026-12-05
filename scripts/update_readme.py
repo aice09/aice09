@@ -7,6 +7,7 @@ import json
 import os
 import random
 import re
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -72,8 +73,13 @@ def ask_ai(context):
                        "messages": [{"role": "user", "content": prompt}]}).encode()
     req = urllib.request.Request("https://models.github.ai/inference/chat/completions", data=body, headers={
         "Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        text = json.load(r)["choices"][0]["message"]["content"]
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            raw = r.read().decode()
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code}: {e.read()[:300]!r}")
+    print("AI raw:", raw[:300])
+    text = json.loads(raw)["choices"][0]["message"]["content"]
     data = json.loads(text[text.index("{"):text.rindex("}") + 1])
     assert data["mood"] in FACES, data["mood"]
     return data["mood"], clean(data["motd"]), clean(data["says"])
