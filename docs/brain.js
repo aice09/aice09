@@ -134,3 +134,45 @@ export async function loadState(token) {
     last: last ? `${last.repo.name} ${ago(minsAgo(last.created_at))} ago` : "quiet", lastEvent: last ?? null,
     at: new Date().toISOString() };
 }
+
+// ---------- chat that works in every browser, no server ----------
+// The visitor's message is matched to a topic; the pet replies with a line for that topic and acts.
+// Gemini rewrites these lines in the Action (scripts/refresh.mjs); the ones here are the fallback.
+// Order matters: the first matching topic wins.
+export const TOPICS = [
+  { id: "hire", re: /\b(hire|hiring|job|recruit|contact|linkedin|resume|cv|email|reach)\b/, action: "dance", mood: "celebrating", fixed: true,
+    lines: ["hire carl! linkedin.com/in/carlangelonievarez", "he's great. linkedin.com/in/carlangelonievarez"] },
+  { id: "help", re: /\b(help|commands?|what can you do|how do i)\b/, action: "stay", mood: "happy", fixed: true,
+    lines: ["try: hi, who is carl, dance, come here, go away, nap", "ask about carl, his projects, the homelab, or coffee"] },
+  { id: "mean", re: /\b(stupid|dumb|hate|ugly|bad bot|shut up|useless|idiot)\b/, action: "flee", mood: "panicking",
+    lines: ["rude! i'm telling the server rack.", "my feelings are stored in etcd, and you hurt them."] },
+  { id: "flee", re: /\b(go away|shoo|leave|run|boo|scram|get out)\b/, action: "flee", mood: "panicking",
+    lines: ["aaah! running!", "ok ok, i'm going, i'm going!"] },
+  { id: "follow", re: /\b(follow|come|here|chase|walk with)\b/, action: "follow", mood: "happy",
+    lines: ["coming! wait for me.", "following you like a log tail."] },
+  { id: "sleep", re: /\b(sleep|nap|night|tired|tulog|rest|bed)\b/, action: "nap", mood: "sleepy",
+    lines: ["good idea. entering standby...", "zz... wake me if prod breaks."] },
+  { id: "dance", re: /\b(dance|party|celebrate|yay|woo+|jump)\b/, action: "dance", mood: "celebrating",
+    lines: ["deploying confetti!", "this is my merge dance!"] },
+  { id: "coffee", re: /\b(coffee|kape|caffeine|espresso|barako)\b/, action: "wander", mood: "caffeinated",
+    lines: ["coffee in, yaml out.", "one more cup and i can see packets."] },
+  { id: "status", re: /\b(status|github|doing|busy|news|update|latest|what'?s up|sup)\b/, action: "stay", mood: null, lines: [] },  // answered from live GitHub state
+  { id: "homelab", re: /\b(homelab|kubernetes|k8s|cluster|servers?|rack|argo|grafana|prometheus|pods?)\b/, action: "rack", mood: "debugging",
+    lines: ["let me check the rack. yep, still blinking.", "bare metal, argo cd and too many usb nics."] },
+  { id: "projects", re: /\b(projects?|talaan|repos?|build|built|lazy-?carl|plm|pinasbus|code|rust|open.?source)\b/, action: "stay", mood: "focused",
+    lines: ["talaan: ldap + scim in rust, with time travel.", "talaan, lazy-carl, plm, pinasbus. he's busy."] },
+  { id: "carl", re: /\b(carl|owner|creator|who made|aice|your human|your boss)\b/, action: "stay", mood: "happy",
+    lines: ["carl: homelabber, researcher, open-source fan.", "my human. builds infra, reads rfcs for fun."] },
+  { id: "who", re: /\b(who are you|what are you|your name|are you (a |an )?(bot|robot|ai|real))\b/, action: "stay", mood: "happy",
+    lines: ["i'm carl's homelab pet. square, proud, caffeinated.", "a tiny robot who guards the server rack."] },
+  { id: "joke", re: /\b(joke|funny|laugh|pun)\b/, action: "wander", mood: "happy",
+    lines: ["it's always dns. that's the joke. and the truth.", "why did the pod cross the node? it was evicted."] },
+  { id: "love", re: /\b(love|cute|good (bot|boy|girl|job)|nice|thanks?|thank you|salamat|awesome|cool|adorable)\b/, action: "follow", mood: "happy",
+    lines: ["aww. uptime +1.", "you're my favourite visitor today."] },
+  { id: "greet", re: /\b(hi+|hello+|hey+|yo|kumusta|kamusta|good (morning|afternoon|evening)|howdy|greetings)\b/, action: "follow", mood: "happy",
+    lines: ["hi human! welcome to the lab.", "hello! mind the cables."] },
+];
+export const UNKNOWN = ["i'm a small bot. try 'help'?", "that went over my antenna. ask about carl?", "hmm. have you tried turning it off and on again?"];
+
+// Pure: visitor text -> topic. Returns null when nothing matches.
+export const matchTopic = text => TOPICS.find(t => t.re.test(String(text).toLowerCase())) ?? null;

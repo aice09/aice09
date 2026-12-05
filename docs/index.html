@@ -43,7 +43,7 @@
   </div>
 </main>
 <script type="module">
-import { loadState, COLORS as LIVE } from "./brain.js";
+import { loadState, COLORS as LIVE, TOPICS, UNKNOWN, matchTopic } from "./brain.js";
 // The same pet as the README bot, but interactive.
 const C = document.getElementById("c"), ctx = C.getContext("2d");
 const U = 6, W = 160, H = 50, FLOOR = 44;
@@ -96,6 +96,7 @@ try { mine = Number(localStorage.getItem("pet-visits") || 0) + 1; localStorage.s
 const deployed = () => fetch("state.json", { cache: "no-store" }).then(r => r.json()).catch(() => null);
 const fetchState = () => Promise.all([loadState().catch(() => null), deployed()]).then(([live, dep]) => {
   if (dep?.ai?.lines) Object.assign(SAYS, dep.ai.lines);
+  if (dep?.ai?.answers) Object.assign(ANSWERS, dep.ai.answers);
   if (!live) { if (!dep) throw new Error("offline"); return dep; }
   if (dep?.ai?.id === live.id) live.says = dep.ai.says;
   return live;
@@ -190,16 +191,26 @@ function applyThought(out) {
 async function think(input) {
   if (aiBusy || !(await wakeAI())) return false;
   aiBusy = true;
-  let s;
+  let s, done = false;
   try {
     s = await ai.clone();  // fresh copy each time so the context window never fills up
     const idle = Math.round((performance.now() - mouse.t) / 1000);
     const context = `[now] manila hour ${github?.hour ?? "?"}; github: ${github?.fact ?? github?.says ?? "unknown"}; open PRs ${github?.prs ?? "?"}, open bugs ${github?.bugs ?? "?"}; visitor cursor ${idle > 8 ? `idle for ${idle}s` : overBot() ? "petting you" : "moving around"}; your mood ${mood}.` +
       (chatLog.length ? `\n[recent chat]\n${chatLog.slice(-6).join("\n")}` : "");
     applyThought(JSON.parse(await s.prompt(`${context}\n${input}`, { responseConstraint: SCHEMA })));
-  } catch (e) { log(`brain hiccup: ${String(e.message).slice(0, 60)}`); }
+    done = true;
+  } catch (e) { console.warn("on-device brain failed", e); }
   finally { s?.destroy?.(); aiBusy = false; status(); }
-  return true;
+  return done;
+}
+
+// Works in every browser: match the message to a topic and answer with a line Gemini wrote in the Action.
+const ANSWERS = Object.fromEntries(TOPICS.map(t => [t.id, t.lines]));
+ANSWERS.unknown = UNKNOWN;
+function scripted(text) {
+  const t = matchTopic(text);
+  if (t?.id === "status") return applyThought({ say: github?.says ?? "github is quiet right now.", mood: github?.mood ?? mood, action: "stay" });
+  applyThought({ say: pick(ANSWERS[t?.id ?? "unknown"]), mood: t?.mood ?? mood, action: t?.action ?? "stay" });
 }
 
 document.getElementById("chat").addEventListener("submit", async e => {
@@ -209,16 +220,14 @@ document.getElementById("chat").addEventListener("submit", async e => {
   msgEl.value = ""; mouse.moved = true; mouse.t = performance.now();
   log(`you: ${text}`); chatLog.push(`visitor: ${text}`);
   say("hmm...");
+  // free-form answer from Chrome's on-device AI when it exists; otherwise (or if it fails) the topic answer. Always replies.
   let ok = false;
-  try { ok = await think(`The visitor says: "${text}". Reply to them.`); } catch (err) { log(`brain hiccup: ${String(err.message).slice(0, 60)}`); }
-  if (!ok && !aiBusy) { say("i can only talk in desktop chrome. pet me instead?"); log("chat needs chrome's built-in AI (recent desktop chrome). the pet still plays."); }
+  try { ok = await think(`The visitor says: "${text}". Reply to them.`); } catch (err) { console.warn(err); }
+  if (!ok) scripted(text);
 });
 if ("LanguageModel" in self) LanguageModel.availability(AI_OPTS).then(a => {
   if (a === "available") wakeAI().catch(() => {});
-  else if (a !== "unavailable") msgEl.placeholder = "say hi (first message downloads chrome's on-device AI)";
-  else msgEl.placeholder = "chat needs chrome's built-in AI. the pet still plays.";
 }).catch(() => {});
-else msgEl.placeholder = "chat needs desktop chrome's built-in AI. the pet still plays.";
 // every so often the pet decides for itself what to do next
 setInterval(() => {
   if (ai && !document.hidden && mouse.moved && performance.now() - mouse.t < 60000)
