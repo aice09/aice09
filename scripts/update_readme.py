@@ -72,7 +72,8 @@ def ask_ai(context):
     body = json.dumps({"model": "openai/gpt-4o-mini", "temperature": 1.0,
                        "messages": [{"role": "user", "content": prompt}]}).encode()
     req = urllib.request.Request("https://models.github.ai/inference/chat/completions", data=body, headers={
-        "Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"})
+        "Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json",
+        "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             raw = r.read().decode()
