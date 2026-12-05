@@ -2,14 +2,14 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor · professional YAML whisperer
-currently: pushing to talaan-dev/talaan-e2e (7h ago)
+currently: pushing to aice09/plm-platform (32m ago)
 
 carl@homelab:~$ cat ~/.motd
-who ran rm -rf? oh. me. backups, assemble.
+merged. shipped. nobody touch prod.
 
 carl@homelab:~$ bot --status
-   [O_O]         mood : panicking
-  \|___|/ !!     says : "etcd backup exists. etcd backup exists. ok."
+   \[^o^]/       mood : celebrating
+   |___|         says : "another PR upstream. open source wins again."
    d   b         brain: offline joke stash (AI was napping)
 
 carl@homelab:~$ cat ~/about.txt
@@ -35,4 +35,4 @@ carl@homelab:~$ uptime
 up 4,023 days on github · 99 public repos · 0 regrets (approx.)
 ```
 
-<sub>this README rewrites itself every few hours. last refresh: 2026-12-06 00:44 Manila time.</sub>
+<sub>this README rewrites itself every few hours. last refresh: 2026-12-06 00:46 Manila time.</sub>
