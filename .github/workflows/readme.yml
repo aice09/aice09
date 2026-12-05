@@ -1,31 +1,49 @@
-name: Refresh README
+name: Refresh bot and README
 
 on:
   schedule:
-    - cron: "17 */4 * * *"
+    - cron: "*/5 * * * *"   # bot: redraw and deploy to Pages (no commits)
+    - cron: "17 */4 * * *"  # README text: rewrite and commit
+  push:
+    branches: [main]
+    paths: ["docs/**", "scripts/**", ".github/workflows/readme.yml"]
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
-      - run: pip install pillow==11.0.0
-      - run: python scripts/update_readme.py
+          node-version: 22
+      - name: Draw the bot (and the README on the slow schedule)
+        run: node scripts/refresh.mjs ${{ (github.event.schedule == '*/5 * * * *' || github.event_name == 'push') && '' || '--readme' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      - name: Commit if changed
+      - name: Commit README if changed
         run: |
-          git add README.md bot.gif docs/mood.json
+          git add README.md
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: refresh README"
           git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4

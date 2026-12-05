@@ -38,15 +38,14 @@
     <div class="dim">← <a href="https://github.com/aice09">back to github.com/aice09</a></div>
   </div>
 </main>
-<script>
-// The same pet as the README GIF (scripts/update_readme.py), but alive. Colours match COLORS there.
+<script type="module">
+import { loadState, COLORS as LIVE } from "./brain.js";
+// The same pet as the README bot, but interactive.
 const C = document.getElementById("c"), ctx = C.getContext("2d");
 const U = 6, W = 160, H = 50, FLOOR = 44;
 C.width = W * U; C.height = H * U;
 
-const COLORS = { happy: ["#5ec8c0", "#3fa39c"], sleepy: ["#9d8df1", "#7565c9"], focused: ["#6ea8fe", "#4a7fd0"],
-  debugging: ["#f4a261", "#c97c3f"], panicking: ["#ef6f6c", "#c24b48"],
-  celebrating: ["#f6c945", "#c9a12c"], caffeinated: ["#c08552", "#94633a"] };
+const COLORS = LIVE;
 const SAYS = {
   happy: ["hehe, that tickles", "pets accepted. uptime +1", "best. human. ever."],
   sleepy: ["zz... kubectl get sleep...", "wake me when CI is green", "night shift mode"],
@@ -77,14 +76,40 @@ function log(msg) {
   while (logEl.children.length > 5) logEl.firstChild.remove();
 }
 function status() {
-  statusEl.textContent = `mood: ${mood}` + (github ? ` · github mood: ${github.mood} (updated ${github.updated} Manila)` : "");
+  statusEl.textContent = `mood: ${mood}` + (!github ? "" : github.prs !== undefined
+    ? ` · github: ${github.mood} · open PRs: ${github.prs} · bugs: ${github.bugs} · last: ${github.last}`
+    : ` · github mood: ${github.mood} (updated ${github.updated} Manila)`);
 }
 function say(text) { bubble = { text, until: performance.now() + 3500 }; }
 
-fetch("mood.json", { cache: "no-store" }).then(r => r.json()).then(d => {
-  github = d; setMood(d.mood, d.says);
-  log(`synced with github: ${d.doing}`);
-}).catch(() => { log("couldn't reach github mood, freestyling"); status(); });
+// Live state: the same brain as the README bot (brain.js), asking GitHub straight from this browser.
+const greeting = h => (h < 5 ? `up late too? it's ${h || 12}am in manila` : `good ${h < 12 ? "morning" : h < 18 ? "afternoon" : "evening"} from manila`);
+let mine = 0;
+try { mine = Number(localStorage.getItem("pet-visits") || 0) + 1; localStorage.setItem("pet-visits", mine); } catch {}
+
+// GitHub's anonymous limit is per visitor; if it runs out, fall back to the copy the Action deploys
+const fetchState = () => loadState().catch(() => fetch("state.json", { cache: "no-store" }).then(r => r.json()));
+
+function sync(hello) {
+  return fetchState().then(d => {
+    const changed = github && github.id !== d.id;
+    github = d;
+    if (hello) {
+      say(`hi there! ${greeting(d.hour)}`);
+      log(mine > 1 ? `welcome back! that's visit #${mine} for you.` : "a new human! hello, nice to meet you.");
+      setTimeout(() => { setMood(d.mood, d.says); log(`github says: ${d.says}`); }, 4000);
+    } else if (changed) {  // something just happened on github: react right now
+      forced = d.mood; forcedUntil = performance.now() + 6000; setMood(d.mood, d.says);
+      log(`github just now: ${d.says}`);
+    }
+    status();
+  });
+}
+sync(true).catch(() => { log("couldn't reach github, freestyling"); status(); });
+setInterval(() => { if (!document.hidden) sync(false).catch(() => {}); }, 60000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) { say(pick(["oh hi, you're back!", "missed you. the rack didn't.", "welcome back, human."])); log("you came back :)"); }
+});
 
 function setMood(m, line) {
   if (m === mood && github) return status();
