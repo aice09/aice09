@@ -4,10 +4,10 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: opening PRs on aice09/plm-platform (6m ago)
+currently: opening PRs on aice09/plm-platform (3h ago)
 
 carl@homelab:~$ cat ~/.motd
-merged pr #69 at 2am, uptime intact and zero bugs.
+release day! the changelog is a love letter.
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,14 +17,14 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-plm-platform              1/1    Running           1         6m
-talaan-store-redb         1/1    Running           3         31m
-talaan-core               1/1    Running           2         31m
-talaan-raft               1/1    Running           2         53m
-talaan                    1/1    Running           2         1h
-helm-charts               1/1    Running           2         1h
-talaan-e2e                1/1    Running           1         1h
-lazy-carl                 1/1    Running           0         2h
+plm-platform              1/1    Running           1         3h
+agentarium                1/1    Running           0         3h
+talaan                    1/1    Running           2         3h
+talaan-ldap               1/1    Running           2         3h
+talaan-store-redb         1/1    Running           3         5h
+talaan-core               1/1    Running           2         5h
+talaan-raft               1/1    Running           2         5h
+helm-charts               1/1    Running           2         6h
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -32,13 +32,13 @@ drwxr-xr-x    9 repos  shell/
 drwxr-xr-x    8 repos  html/
 drwxr-xr-x    7 repos  python/
 drwxr-xr-x    6 repos  powershell/
-drwxr-xr-x    4 repos  javascript/
+drwxr-xr-x    5 repos  javascript/
 drwxr-xr-x    3 repos  typescript/
 drwxr-xr-x    2 repos  go/
 drwxr-xr-x    ∞ cups   coffee/        # the real runtime
 
 carl@homelab:~$ uptime
-up 4,023 days on github · 99 public repos · 0 regrets (approx.)
+up 4,023 days on github · 100 public repos · 0 regrets (approx.)
 
 carl@homelab:~$ ./pet --play
 the bot above watches my repos: releases, PRs, pushes, bug labels. click it to play.
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-06 02:46 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-06 07:29 Manila time.</sub>
