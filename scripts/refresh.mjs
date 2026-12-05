@@ -2,7 +2,7 @@
 //   node scripts/refresh.mjs          -> docs/bot.svg + docs/state.json (deployed to Pages every few minutes)
 //   node scripts/refresh.mjs --readme -> also rewrites README.md (committed every few hours)
 import { writeFileSync } from "node:fs";
-import { USER, ORG, COLORS, loadState, svg, ago, minsAgo } from "../docs/brain.js";
+import { USER, ORG, COLORS, TOPICS, loadState, svg, ago, minsAgo } from "../docs/brain.js";
 
 const TOKEN = process.env.GITHUB_TOKEN;
 const PET_URL = "https://aice09.github.io/aice09/";
@@ -12,6 +12,7 @@ const VERBS = { PushEvent: "pushing to", PullRequestEvent: "opening PRs on", Iss
   IssueCommentEvent: "commenting on", CreateEvent: "creating stuff in", ReleaseEvent: "shipping",
   WatchEvent: "starring", ForkEvent: "forking", PullRequestReviewEvent: "reviewing" };
 const MOODS = Object.keys(COLORS);
+const ASK = TOPICS.filter(t => !t.fixed && t.lines.length);  // topics Gemini may reword (links and help stay exact)
 const MOTD = {
   caffeinated: ["coffee in, YAML out.", "cup #4. the cluster is stable. i am not."],
   debugging: ["it's always DNS. even when it isn't, it's DNS.", "works on my homelab. ship the homelab?"],
@@ -32,7 +33,8 @@ async function gh(path) {
 async function gemini(state) {
   const prompt = `You are a tiny square pixel robot pet on the GitHub profile of Carl, a Filipino homelabber, tech researcher and open-source contributor. You are playful, nerdy and kind (homelab, Kubernetes, uptime, coffee, open-source humor). Lowercase, no emojis, no hashtags.
 Your mood: ${state.mood}. What just happened (fact): "${state.says}". Open PRs: ${state.prs}, open bugs: ${state.bugs}, Manila hour: ${state.hour}.
-Reply as JSON: {"says": "the fact in your own funny voice, keep repo names and numbers exact, max 55 chars", "motd": "a message-of-the-day joke matching the mood, max 60 chars", "lines": {${MOODS.map(m => `"${m}": ["4 short lines you say when ${m}, max 40 chars each"]`).join(", ")}}}`;
+Reply as JSON: {"says": "the fact in your own funny voice, keep repo names and numbers exact, max 55 chars", "motd": "a message-of-the-day joke matching the mood, max 60 chars", "lines": {${MOODS.map(m => `"${m}": ["4 short lines you say when ${m}, max 40 chars each"]`).join(", ")}}, "answers": {${ASK.map(t => `"${t.id}": ["3 different replies when a visitor chats about: ${t.id} (their words look like: ${t.re.source.slice(4, 60)}), max 55 chars each"]`).join(", ")}, "unknown": ["3 playful replies when you don't understand the visitor, max 55 chars each"]}}
+Facts you may use in answers: Carl Angelo Nievarez (aice09) builds Talaan (LDAP + SCIM directory server in Rust with time travel), lazy-carl (Claude Code agent workforce), a PLM platform and PINASBUS (bus booking for the Philippines); he runs a bare-metal Kubernetes homelab with Argo CD, Prometheus and Grafana. Do not invent other facts about him.`;
   const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent", {
     method: "POST", headers: { "Content-Type": "application/json", "X-goog-api-key": process.env.GEMINI_API_KEY },
     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", temperature: 1 } }) });
@@ -40,16 +42,18 @@ Reply as JSON: {"says": "the fact in your own funny voice, keep repo names and n
   const out = JSON.parse((await r.json()).candidates[0].content.parts[0].text);
   // model output goes onto a public page: one line, bounded length, known moods only
   const line = (v, n) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+  const answers = {};
+  for (const id of [...ASK.map(t => t.id), "unknown"]) { const a = (out.answers?.[id] ?? []).map(v => line(v, 60)).filter(Boolean).slice(0, 3); if (a.length) answers[id] = a; }
   const lines = {};
   for (const m of MOODS) { const a = (out.lines?.[m] ?? []).map(v => line(v, 44)).filter(Boolean).slice(0, 4); if (a.length) lines[m] = a; }
   const says = line(out.says, 60), motd = line(out.motd, 64);
   if (!says || !motd) throw new Error("gemini: empty line");
-  return { says, motd, lines };
+  return { says, motd, lines, answers };
 }
 
 const state = await loadState(TOKEN);
 // Ask Gemini only when the bot's situation changed; otherwise reuse what is already deployed (free tier friendly).
-try { const prev = await (await fetch(`${PET_URL}state.json`)).json(); if (prev.ai?.id === state.id) state.ai = prev.ai; } catch {}
+try { const prev = await (await fetch(`${PET_URL}state.json`)).json(); if (prev.ai?.id === state.id && prev.ai.answers) state.ai = prev.ai; } catch {}
 if (!state.ai && process.env.GEMINI_API_KEY) {
   try { state.ai = { id: state.id, ...(await gemini(state)) }; console.log("gemini wrote new lines"); }
   catch (e) { console.log("gemini fallback:", e.message); }
