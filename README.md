@@ -17,10 +17,10 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-talaan-raft               1/1    Running           1         48m
-talaan                    1/1    Running           2         57m
-helm-charts               1/1    Running           2         57m
-talaan-store-redb         1/1    Running           3         58m
+talaan-raft               1/1    Running           1         49m
+talaan                    1/1    Running           2         58m
+helm-charts               1/1    Running           2         58m
+talaan-store-redb         1/1    Running           3         59m
 talaan-core               1/1    Running           2         1h
 talaan-e2e                1/1    Running           1         1h
 plm-platform              1/1    Running           1         1h
