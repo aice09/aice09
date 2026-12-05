@@ -84,7 +84,7 @@ function say(text) { bubble = { text, until: performance.now() + 3500 }; }
 
 // Live state: the same brain as the README bot (brain.js), asking GitHub straight from this browser.
 const greeting = h => (h < 5 ? `up late too? it's ${h || 12}am in manila` : `good ${h < 12 ? "morning" : h < 18 ? "afternoon" : "evening"} from manila`);
-let mine = 0;
+let mine = 0, greeted = false;
 try { mine = Number(localStorage.getItem("pet-visits") || 0) + 1; localStorage.setItem("pet-visits", mine); } catch {}
 
 // GitHub's anonymous limit is per visitor; if it runs out, fall back to the copy the Action deploys
@@ -97,7 +97,7 @@ function sync(hello) {
     if (hello) {
       say(`hi there! ${greeting(d.hour)}`);
       log(mine > 1 ? `welcome back! that's visit #${mine} for you.` : "a new human! hello, nice to meet you.");
-      setTimeout(() => { setMood(d.mood, d.says); log(`github says: ${d.says}`); }, 4000);
+      setTimeout(() => { greeted = true; setMood(d.mood, d.says); log(`github says: ${d.says}`); }, 4000);
     } else if (changed) {  // something just happened on github: react right now
       forced = d.mood; forcedUntil = performance.now() + 6000; setMood(d.mood, d.says);
       log(`github just now: ${d.says}`);
@@ -105,7 +105,7 @@ function sync(hello) {
     status();
   });
 }
-sync(true).catch(() => { log("couldn't reach github, freestyling"); status(); });
+sync(true).catch(() => { greeted = true; log("couldn't reach github, freestyling"); status(); });
 setInterval(() => { if (!document.hidden) sync(false).catch(() => {}); }, 60000);
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) { say(pick(["oh hi, you're back!", "missed you. the rack didn't.", "welcome back, human."])); log("you came back :)"); }
@@ -147,7 +147,7 @@ const overBot = () => mouse.x > bot.x - 1 && mouse.x < bot.x + 13 && mouse.y > F
 function decide(now) {
   if (forced && now < forcedUntil) return forced;
   forced = null;
-  if (!mouse.moved) return github ? github.mood : "happy";
+  if (!mouse.moved) return greeted && github ? github.mood : mood;  // let the hello finish first
   if (now - mouse.t > 12000) return "sleepy";
   if (mouse.speed > 170) { forced = "panicking"; forcedUntil = now + 1500; return "panicking"; }
   if (overBot()) return "happy";
