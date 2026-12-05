@@ -1,10 +1,10 @@
-<p align="center"><img src="bot.gif" alt="A square pixel robot, currently panicking, wandering next to a blinking server rack" width="720"></p>
+<p align="center"><a href="https://aice09.github.io/aice09/"><img src="bot.gif" alt="A square pixel robot, currently panicking, wandering next to a blinking server rack. Click to play with it." width="720"></a></p>
 
 ```console
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
-homelabber · tech researcher · open-source contributor · professional YAML whisperer
-currently: pushing to talaan-dev/talaan (8m ago)
+homelabber · tech researcher · open-source contributor
+currently: pushing to talaan-dev/talaan-raft (15m ago)
 
 carl@homelab:~$ cat ~/.motd
 who ran rm -rf? oh. me. backups, assemble.
@@ -22,14 +22,14 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-talaan                    1/1    Running           2         8m
-helm-charts               1/1    Running           2         8m
-talaan-store-redb         1/1    Running           3         9m
-talaan-core               1/1    Running           2         11m
-talaan-e2e                1/1    Running           1         14m
-plm-platform              1/1    Running           1         46m
-lazy-carl                 1/1    Running           0         51m
-talaan-raft               1/1    Running           1         1h
+talaan-raft               1/1    Running           1         15m
+talaan                    1/1    Running           2         23m
+helm-charts               1/1    Running           2         24m
+talaan-store-redb         1/1    Running           3         25m
+talaan-core               1/1    Running           2         26m
+talaan-e2e                1/1    Running           1         30m
+plm-platform              1/1    Running           1         1h
+lazy-carl                 1/1    Running           0         1h
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -45,12 +45,12 @@ drwxr-xr-x    ∞ cups   coffee/        # the real runtime
 carl@homelab:~$ uptime
 up 4,023 days on github · 99 public repos · 0 regrets (approx.)
 
+carl@homelab:~$ ./pet --play
+the bot above is alive. click it: it follows your mouse, gets dizzy, naps when ignored.
+
 carl@homelab:~$ ./hire-me.sh
 looking for someone who loves infra, open source and reading the manual?
-→ linkedin, link right below (terminals can't click, i tried)
+→ linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<p align="center"><b>💼 Interested in hiring me? <a href="https://www.linkedin.com/in/carlangelonievarez/">Let's talk on LinkedIn</a></b><br>
-<sub>comes with a homelab, strong opinions on YAML, and free Wi-Fi tech support for your relatives.</sub></p>
-
-<sub>this README rewrites itself every few hours. last refresh: 2026-12-06 01:03 Manila time.</sub>
+<sub>this README rewrites itself every few hours. last refresh: 2026-12-06 01:18 Manila time.</sub>
