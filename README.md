@@ -5,11 +5,11 @@ homelabber · tech researcher · open-source contributor · professional YAML wh
 currently: pushing to talaan-dev/talaan-e2e (7h ago)
 
 carl@homelab:~$ cat ~/.motd
-all pods Running. touch nothing.
+who ran rm -rf? oh. me. backups, assemble.
 
 carl@homelab:~$ bot --status
-   [^_^]         mood : happy
-  /|___|\        says : "green CI. screenshot it before it changes."
+   [O_O]         mood : panicking
+  \|___|/ !!     says : "etcd backup exists. etcd backup exists. ok."
    d   b         brain: offline joke stash (AI was napping)
 
 carl@homelab:~$ cat ~/about.txt
