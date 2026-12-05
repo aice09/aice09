@@ -2,7 +2,7 @@
 //   node scripts/refresh.mjs          -> docs/bot.svg + docs/state.json (deployed to Pages every few minutes)
 //   node scripts/refresh.mjs --readme -> also rewrites README.md (committed every few hours)
 import { writeFileSync } from "node:fs";
-import { USER, ORG, COLORS, TOPICS, loadState, svg, ago, minsAgo } from "../docs/brain.js";
+import { USER, ORG, LOOKS, EYES, MOUTHS, EFFECTS, ACTIONS, WHENS, TOPICS, normalize, loadState, svg, ago, minsAgo } from "../docs/brain.js";
 
 const TOKEN = process.env.GITHUB_TOKEN;
 const PET_URL = "https://aice09.github.io/aice09/";
@@ -11,7 +11,6 @@ const LINKEDIN = "https://www.linkedin.com/in/carlangelonievarez/";
 const VERBS = { PushEvent: "pushing to", PullRequestEvent: "opening PRs on", IssuesEvent: "triaging",
   IssueCommentEvent: "commenting on", CreateEvent: "creating stuff in", ReleaseEvent: "shipping",
   WatchEvent: "starring", ForkEvent: "forking", PullRequestReviewEvent: "reviewing" };
-const MOODS = Object.keys(COLORS);
 const ASK = TOPICS.filter(t => !t.fixed && t.lines.length);  // topics Gemini may reword (links and help stay exact)
 const MOTD = {
   caffeinated: ["coffee in, YAML out.", "cup #4. the cluster is stable. i am not."],
@@ -29,41 +28,50 @@ async function gh(path) {
   return r.json();
 }
 
-// Gemini writes the bot's lines. The mood itself stays rule-based (docs/brain.js) so facts are never invented.
+// Gemini writes what the bot says and invents its looks and behaviours. Only the *fact* (what happened on
+// GitHub) stays rule-based (docs/brain.js), so nothing about the repos is ever made up.
 async function gemini(state) {
-  const prompt = `You are a tiny square pixel robot pet on the GitHub profile of Carl, a Filipino homelabber, tech researcher and open-source contributor. You are playful, nerdy and kind (homelab, Kubernetes, uptime, coffee, open-source humor). Lowercase, no emojis, no hashtags.
-Your mood: ${state.mood}. What just happened (fact): "${state.says}". Open PRs: ${state.prs}, open bugs: ${state.bugs}, Manila hour: ${state.hour}.
-Reply as JSON: {"says": "the fact in your own funny voice, keep repo names and numbers exact, max 55 chars", "motd": "a message-of-the-day joke matching the mood, max 60 chars", "lines": {${MOODS.map(m => `"${m}": ["4 short lines you say when ${m}, max 40 chars each"]`).join(", ")}}, "answers": {${ASK.map(t => `"${t.id}": ["3 different replies when a visitor chats about: ${t.id} (their words look like: ${t.re.source.slice(4, 60)}), max 55 chars each"]`).join(", ")}, "unknown": ["3 playful replies when you don't understand the visitor, max 55 chars each"]}}
+  const look = `{"label": "one or two words for the feeling, anything you like", "color": "any #rrggbb that shows the feeling", "eyes": one of ${JSON.stringify(Object.keys(EYES))} or your own 3x3 pixel eye as 9 characters of 0/1 read row by row, "mouth": one of ${JSON.stringify(Object.keys(MOUTHS))} or your own 4x2 pixel mouth as 8 characters of 0/1, "effect": one of ${JSON.stringify(EFFECTS)}, "action": one of ${JSON.stringify(ACTIONS)}}`;
+  const prompt = `You are a tiny square pixel robot pet on the GitHub profile of Carl, a Filipino homelabber, tech researcher and open-source contributor. You are playful, nerdy, kind and a bit dramatic, with a will of your own (homelab, Kubernetes, uptime, coffee, open-source humor). Lowercase, no emojis, no hashtags.
+What just happened (fact): "${state.says}". Open PRs: ${state.prs}, open bugs: ${state.bugs}, Manila hour: ${state.hour}.
+Actions: follow = chase the visitor's cursor, shy = stay near but keep a distance, flee = run away from it, hide = go to the edge, stay, wander, rack = go check the servers, pace and zoom = rush back and forth, dance, nap.
+Reply as JSON with these keys:
+"says": the fact in your own funny voice, keep repo names and numbers exact, max 55 chars.
+"motd": a message-of-the-day joke about it, max 60 chars.
+"look": how you look right now because of the fact, as ${look}.
+"behaviors": 24 different things you might decide to do on the pet page, each a look plus "say" (max 50 chars) and "when": one of ${JSON.stringify(WHENS)} (greet = a visitor arrives, near/far = where their cursor is, idle = nobody is moving, hover = they pet you, click = they poke you, fast = they shake the cursor). Give 3 for each "when". Be varied and surprising: invent feelings, use many different colours, and do NOT always follow the cursor; sometimes ignore, tease or avoid the visitor.
+"answers": {${ASK.map(t => `"${t.id}": ["3 different replies when a visitor chats about: ${t.id} (their words look like: ${t.re.source.slice(4, 60)}), max 55 chars each"]`).join(", ")}, "unknown": ["3 playful replies when you don't understand the visitor, max 55 chars each"]}
 Facts you may use in answers: Carl Angelo Nievarez (aice09) builds Talaan (LDAP + SCIM directory server in Rust with time travel), lazy-carl (Claude Code agent workforce), a PLM platform and PINASBUS (bus booking for the Philippines); he runs a bare-metal Kubernetes homelab with Argo CD, Prometheus and Grafana. Do not invent other facts about him.`;
   const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent", {
     method: "POST", headers: { "Content-Type": "application/json", "X-goog-api-key": process.env.GEMINI_API_KEY },
-    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", temperature: 1 } }) });
+    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", temperature: 1.1 } }) });
   if (!r.ok) throw new Error(`gemini ${r.status}: ${(await r.text()).slice(0, 200)}`);
   const out = JSON.parse((await r.json()).candidates[0].content.parts[0].text);
-  // model output goes onto a public page: one line, bounded length, known moods only
+  // model output goes onto a public page: text is one bounded line, and every look goes through normalize()
   const line = (v, n) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
   const answers = {};
   for (const id of [...ASK.map(t => t.id), "unknown"]) { const a = (out.answers?.[id] ?? []).map(v => line(v, 60)).filter(Boolean).slice(0, 3); if (a.length) answers[id] = a; }
-  const lines = {};
-  for (const m of MOODS) { const a = (out.lines?.[m] ?? []).map(v => line(v, 44)).filter(Boolean).slice(0, 4); if (a.length) lines[m] = a; }
+  const base = LOOKS[state.mood];
+  const behaviors = (Array.isArray(out.behaviors) ? out.behaviors : []).slice(0, 30).map(b => normalize(b, base)).filter(b => b.say);
   const says = line(out.says, 60), motd = line(out.motd, 64);
   if (!says || !motd) throw new Error("gemini: empty line");
-  return { says, motd, lines, answers };
+  const { say, when, ...now } = normalize(out.look, base);
+  return { says, motd, look: now, behaviors, answers };
 }
 
 const state = await loadState(TOKEN);
 // Ask Gemini only when the bot's situation changed; otherwise reuse what is already deployed (free tier friendly).
-try { const prev = await (await fetch(`${PET_URL}state.json`)).json(); if (prev.ai?.id === state.id && prev.ai.answers) state.ai = prev.ai; } catch {}
+try { const prev = await (await fetch(`${PET_URL}state.json`)).json(); if (prev.ai?.id === state.id && prev.ai.behaviors) state.ai = prev.ai; } catch {}
 if (!state.ai && process.env.GEMINI_API_KEY) {
   try { state.ai = { id: state.id, ...(await gemini(state)) }; console.log("gemini wrote new lines"); }
   catch (e) { console.log("gemini fallback:", e.message); }
 }
 state.fact = state.says;
-if (state.ai) state.says = state.ai.says;
+if (state.ai) { state.says = state.ai.says; state.look = state.ai.look; }
 writeFileSync("docs/bot.svg", svg(state));
 const { lastEvent, ...pub } = state;
 writeFileSync("docs/state.json", JSON.stringify(pub));
-console.log(`mood: ${state.mood} · ${state.says}`);
+console.log(`feeling: ${state.look?.label ?? state.mood} ${state.look?.color ?? ""} · ${state.says} · behaviours: ${state.ai?.behaviors?.length ?? 0}`);
 
 if (process.argv.includes("--readme")) {
   const [user, own, org] = await Promise.all([gh(`users/${USER}`),
