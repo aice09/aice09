@@ -77,9 +77,9 @@ def ask_ai(context):
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             raw = r.read().decode()
+            print("AI raw:", r.status, r.geturl(), r.headers.get("Content-Type"), raw[:300])
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"HTTP {e.code}: {e.read()[:300]!r}")
-    print("AI raw:", raw[:300])
     text = json.loads(raw)["choices"][0]["message"]["content"]
     data = json.loads(text[text.index("{"):text.rindex("}") + 1])
     assert data["mood"] in FACES, data["mood"]
