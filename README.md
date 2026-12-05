@@ -4,10 +4,10 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: opening PRs on aice09/plm-platform (18m ago)
+currently: opening PRs on aice09/plm-platform (6m ago)
 
 carl@homelab:~$ cat ~/.motd
-pr #69 landed at 2am and the cluster giggled softly
+merged pr #69 at 2am, uptime intact and zero bugs.
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,10 +17,10 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-plm-platform              1/1    Running           2         9m
-talaan-store-redb         1/1    Running           3         17m
-talaan-core               1/1    Running           2         18m
-talaan-raft               1/1    Running           2         39m
+plm-platform              1/1    Running           1         6m
+talaan-store-redb         1/1    Running           3         31m
+talaan-core               1/1    Running           2         31m
+talaan-raft               1/1    Running           2         53m
 talaan                    1/1    Running           2         1h
 helm-charts               1/1    Running           2         1h
 talaan-e2e                1/1    Running           1         1h
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-06 02:32 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-06 02:46 Manila time.</sub>
