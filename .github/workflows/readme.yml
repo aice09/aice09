@@ -33,6 +33,7 @@ jobs:
         run: node scripts/refresh.mjs ${{ (github.event.schedule == '*/5 * * * *' || github.event_name == 'push') && '' || '--readme' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Commit README if changed
         run: |
           git add README.md
