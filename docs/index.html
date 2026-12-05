@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>carl's homelab pet</title>
+<style>
+  :root { --bg: #0d1117; --term: #161b22; --line: #30363d; --fg: #e6edf3; --dim: #8b949e; --ok: #3ddc97; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg);
+         font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+         display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .term { width: 100%; max-width: 980px; background: var(--term); border: 1px solid var(--line);
+          border-radius: 10px; overflow: hidden; box-shadow: 0 20px 60px #0008; }
+  .bar { display: flex; gap: 8px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .bar span { margin-left: 8px; color: var(--dim); }
+  canvas { display: block; width: 100%; image-rendering: pixelated; cursor: pointer; touch-action: none; }
+  .out { padding: 10px 14px 14px; border-top: 1px solid var(--line); }
+  .prompt { color: var(--ok); }
+  #log div { white-space: pre-wrap; word-break: break-word; }
+  .dim { color: var(--dim); }
+  a { color: #7aa2f7; }
+</style>
+</head>
+<body>
+<main class="term">
+  <div class="bar">
+    <i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i>
+    <span>carl@homelab: ~/pet</span>
+  </div>
+  <canvas id="c" role="img" aria-label="A square pixel robot pet that follows your pointer and changes mood"></canvas>
+  <div class="out">
+    <div><span class="prompt">carl@homelab:~$</span> pet --status</div>
+    <div id="status" aria-live="polite">booting...</div>
+    <div class="dim">move: it follows · hover: pet it · click: party · shake fast: panic · press c: coffee · ignore it: nap</div>
+    <div id="log"></div>
+    <div class="dim">← <a href="https://github.com/aice09">back to github.com/aice09</a></div>
+  </div>
+</main>
+<script>
+// The same pet as the README GIF (scripts/update_readme.py), but alive. Colours match COLORS there.
+const C = document.getElementById("c"), ctx = C.getContext("2d");
+const U = 6, W = 160, H = 50, FLOOR = 44;
+C.width = W * U; C.height = H * U;
+
+const COLORS = { happy: ["#5ec8c0", "#3fa39c"], sleepy: ["#9d8df1", "#7565c9"], focused: ["#6ea8fe", "#4a7fd0"],
+  debugging: ["#f4a261", "#c97c3f"], panicking: ["#ef6f6c", "#c24b48"],
+  celebrating: ["#f6c945", "#c9a12c"], caffeinated: ["#c08552", "#94633a"] };
+const SAYS = {
+  happy: ["hehe, that tickles", "pets accepted. uptime +1", "best. human. ever."],
+  sleepy: ["zz... kubectl get sleep...", "wake me when CI is green", "night shift mode"],
+  focused: ["i see you.", "following your cursor like a log tail", "where we going?"],
+  debugging: ["checking the rack... it's DNS.", "found a bug. it was in the rack.", "blinking lights = working, right?"],
+  panicking: ["TOO FAST. TOO FAST.", "who pushed to prod?!", "my pupils are spinning"],
+  celebrating: ["merged! shipped! confetti!", "another PR upstream!", "release day!!"],
+  caffeinated: ["cup #4. i can hear colours.", "coffee in, YAML out.", "i am speed."] };
+const SCREEN = "#14232b", EYE = "#e8fffb", PINK = "#ff9eb5";
+
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const rgb = c => `rgb(${c.map(Math.round).join(",")})`;
+
+const bot = { x: 30, vx: 0, jump: 0, vy: 0, dist: 0 };
+const mouse = { x: 80, y: 25, speed: 0, moved: false, t: performance.now() };
+let mood = "happy", github = null, forced = null, forcedUntil = 0, surpriseUntil = 0;
+let blinkUntil = 0, nextBlink = performance.now() + 2500, bubble = null, frame = 0;
+let body = hex(COLORS.happy[0]), shade = hex(COLORS.happy[1]);
+const parts = [];
+
+const logEl = document.getElementById("log"), statusEl = document.getElementById("status");
+function log(msg) {
+  const d = document.createElement("div");
+  d.textContent = `[${new Date().toTimeString().slice(0, 8)}] ${msg}`;
+  logEl.appendChild(d);
+  while (logEl.children.length > 5) logEl.firstChild.remove();
+}
+function status() {
+  statusEl.textContent = `mood: ${mood}` + (github ? ` · github mood: ${github.mood} (updated ${github.updated} Manila)` : "");
+}
+function say(text) { bubble = { text, until: performance.now() + 3500 }; }
+
+fetch("mood.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+  github = d; setMood(d.mood, d.says);
+  log(`synced with github: ${d.doing}`);
+}).catch(() => { log("couldn't reach github mood, freestyling"); status(); });
+
+function setMood(m, line) {
+  if (m === mood && github) return status();
+  if (mood === "sleepy" && m !== "sleepy") { surpriseUntil = performance.now() + 700; log("woke up! you scared me."); }
+  else log(`mood → ${m}`);
+  mood = m; say(line || pick(SAYS[m])); status();
+  if (m === "celebrating") for (let k = 0; k < 40; k++) parts.push({ kind: "confetti", x: bot.x + 6, y: FLOOR - 14,
+    vx: (Math.random() - .5) * 2, vy: -Math.random() * 1.6 - .3, life: 120,
+    color: pick(["#ffd166", "#ff9eb5", "#7aa2f7", "#3ddc97"]) });
+}
+
+// ---- input ----
+function toUnits(e) {
+  const r = C.getBoundingClientRect();
+  return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H];
+}
+window.addEventListener("pointermove", e => {
+  const [x, y] = toUnits(e), now = performance.now(), dt = Math.max(1, now - mouse.t);
+  const v = Math.hypot(x - mouse.x, y - mouse.y) / dt * 1000;  // units per second
+  mouse.speed = mouse.speed * .7 + v * .3;
+  Object.assign(mouse, { x, y, t: now, moved: true });
+});
+C.addEventListener("pointerdown", e => {
+  [mouse.x, mouse.y] = toUnits(e); mouse.moved = true; mouse.t = performance.now();
+  forced = "celebrating"; forcedUntil = performance.now() + 2200; setMood("celebrating");
+});
+window.addEventListener("keydown", e => {
+  if (e.key.toLowerCase() !== "c") return;
+  mouse.moved = true; mouse.t = performance.now();
+  forced = "caffeinated"; forcedUntil = performance.now() + 4000; setMood("caffeinated");
+});
+
+const overBot = () => mouse.x > bot.x - 1 && mouse.x < bot.x + 13 && mouse.y > FLOOR - 16 - bot.jump && mouse.y < FLOOR;
+
+function decide(now) {
+  if (forced && now < forcedUntil) return forced;
+  forced = null;
+  if (!mouse.moved) return github ? github.mood : "happy";
+  if (now - mouse.t > 12000) return "sleepy";
+  if (mouse.speed > 170) { forced = "panicking"; forcedUntil = now + 1500; return "panicking"; }
+  if (overBot()) return "happy";
+  if (mouse.x > 134) return "debugging";
+  return "focused";
+}
+
+// ---- drawing ----
+function px(x, y, w, h, c) {
+  ctx.fillStyle = c;
+  ctx.fillRect(Math.round(x * U), Math.round(y * U), Math.round(w * U), Math.round(h * U));
+}
+function glyph(x, y, cells, c) { for (const [i, j] of cells) px(x + i, y + j, 1, 1, c); }
+const HEART = [[0, 0], [2, 0], [0, 1], [1, 1], [2, 1], [1, 2]];
+const ZED = [[0, 0], [1, 0], [2, 0], [1, 1], [0, 2], [1, 2], [2, 2]];
+
+function eye(ex, ey, now, right, look) {
+  if (mood !== "sleepy" && now < blinkUntil) return px(ex, ey + 1, 3, 1, EYE);
+  if (now < surpriseUntil) { px(ex, ey, 3, 3, EYE); return px(ex + 1, ey + 1, 1, 1, SCREEN); }
+  switch (mood) {
+    case "happy": case "celebrating": return glyph(ex, ey, [[1, 0], [0, 1], [2, 1]], EYE);
+    case "sleepy": return px(ex, ey + 2, 3, 1, EYE);
+    case "debugging": { const a = right ? 2 : 0; return glyph(ex, ey, [[a, 0], [1, 1], [a, 2]], EYE); }
+    case "panicking": { px(ex, ey, 3, 3, EYE); const r = [[0, 0], [1, 0], [2, 0], [2, 1], [2, 2], [1, 2], [0, 2], [0, 1]][frame % 8];
+      return px(ex + r[0], ey + r[1], 1, 1, SCREEN); }
+    case "caffeinated": px(ex, ey, 3, 3, EYE); return px(ex + Math.floor(Math.random() * 3), ey + Math.floor(Math.random() * 3), 1, 1, SCREEN);
+    default: px(ex, ey, 3, 3, EYE); return px(ex + 1 + look[0], ey + 1 + look[1], 1, 1, SCREEN);  // focused: pupils follow you
+  }
+}
+
+function drawBot(now) {
+  const moving = Math.abs(bot.vx) > .05;
+  const jitter = mood === "caffeinated" || mood === "panicking" ? (frame % 2) * .5 : 0;
+  const breath = mood === "sleepy" ? (Math.sin(now / 700) > 0 ? .5 : 0) : moving ? Math.floor(bot.dist / 2) % 2 * .5 : 0;
+  const bx = bot.x + jitter, by = FLOOR - 12 - breath - bot.jump;
+  const step = moving ? Math.floor(bot.dist / 1.5) % 2 : 0;
+  const B = rgb(body), S = rgb(shade);
+  const look = [clamp(Math.round((mouse.x - bx - 6) / 20), -1, 1), clamp(Math.round((mouse.y - by - 3) / 12), -1, 1)];
+
+  px(bx + 5, by - 2, 2, 2, S);
+  px(bx + 4, by - 3, 4, 1, frame % 30 < 15 ? "#ff6b6b" : "#ffd166");
+  px(bx, by, 12, 10, B); px(bx + 11, by, 1, 10, S);
+  px(bx + 1, by + 1, 10, 5, SCREEN);
+  eye(bx + 2, by + 2, now, false, look); eye(bx + 7, by + 2, now, true, look);
+  if (mood === "happy" || mood === "celebrating") px(bx + 5, by + 7, 2, 1, PINK);
+  if (mood === "panicking") px(bx + 5, by + 7, 2, 2, SCREEN);
+  if (mood === "happy" && overBot()) { px(bx + 1, by + 7, 1, 1, PINK); px(bx + 10, by + 7, 1, 1, PINK); }
+  const wave = mood === "happy" && overBot() ? (frame >> 3) % 2 * 2 : 0;
+  const armY = mood === "celebrating" ? by + 2 : by + 5;
+  px(bx - 1, armY - wave, 1, 3, S); px(bx + 12, armY, 1, 3, S);
+  px(bx + 2, by + 10, 2, 2 - step, S); px(bx + 8, by + 10, 2, 1 + step, S);
+
+  if (mood === "caffeinated") { px(bx + 13, by + 5, 2, 2, "#c69c6d"); px(bx + 15, by + 5.5, .5, 1, "#c69c6d"); }
+  if (mood === "panicking") for (let k = 0; k < 3; k++) {  // stars circling the head
+    const a = now / 200 + k * 2.1; px(bx + 6 + Math.cos(a) * 8, by - 4 + Math.sin(a) * 2, 1, 1, "#ffd166");
+  }
+  if (now < surpriseUntil) { px(bx + 6, by - 9, 1, 3, "#ffd166"); px(bx + 6, by - 5, 1, 1, "#ffd166"); }
+  if (mood === "focused") px(bx + 13, by + 7, 3, 2, "#7aa2f7");
+
+  if (mood === "sleepy" && frame % 60 === 0) parts.push({ kind: "z", x: bx + 13, y: by - 3, vx: .04, vy: -.06, life: 150, color: EYE });
+  if (mood === "happy" && overBot() && frame % 18 === 0) parts.push({ kind: "heart", x: bx + 4 + Math.random() * 4, y: by - 5, vx: 0, vy: -.12, life: 70, color: PINK });
+  if (mood === "panicking" && frame % 10 === 0) parts.push({ kind: "drop", x: bx + 12.5, y: by + 1, vx: .05, vy: .05, life: 30, color: "#7aa2f7" });
+
+  if (bubble && now < bubble.until) {  // speech bubble
+    ctx.font = "15px ui-monospace, Menlo, Consolas, monospace";
+    const tw = ctx.measureText(bubble.text).width + 20, cx = clamp((bx + 6) * U - tw / 2, 6, C.width - tw - 6), cy = (by - 10) * U - 30;
+    ctx.fillStyle = "#1e2430"; ctx.strokeStyle = rgb(body); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(cx, cy, tw, 30, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#e6edf3"; ctx.fillText(bubble.text, cx + 10, cy + 20);
+  }
+}
+
+function drawScene(now) {
+  px(0, 0, W, H, "#0d1117");
+  for (let k = 0; k < 24; k++) px((k * 37) % W, (k * 13) % 30, .5, .5, k % 3 ? "#1c2230" : "#2a3242");  // faint stars
+  px(0, FLOOR, W, 1, "#30363d");
+  px(138, FLOOR - 22, 16, 22, "#2b3240");  // the rack
+  for (let r = 0; r < 5; r++) {
+    px(139, FLOOR - 21 + r * 4, 14, 3, "#3b4456");
+    for (let k = 0; k < 3; k++) {
+      const on = (Math.floor(now / 150) + r * 3 + k * 5) % 7 > 1;
+      px(140 + k * 2, FLOOR - 20 + r * 4, 1, 1, mood === "debugging" ? (on ? "#ffd166" : "#7a5b17") : on ? "#3ddc97" : "#1f6f4f");
+    }
+  }
+  if (mood === "debugging") { const bx = 128 + Math.sin(now / 300) * 4; px(bx, FLOOR - 1, 2, 1, "#ff6b6b"); px(bx, FLOOR - 1.5, .5, .5, "#ff6b6b"); }
+}
+
+function step(now) {
+  frame++;
+  const m = decide(now);
+  if (m !== mood) setMood(m);
+  if (now > nextBlink) { blinkUntil = now + 130; nextBlink = now + 2000 + Math.random() * 4000; }
+
+  // movement: chase the pointer, keep a polite distance, wander when nobody is around
+  let target = clamp(mouse.x - 6, 2, 124), maxV = { panicking: 1.4, caffeinated: 1.0, sleepy: 0 }[mood] ?? .6;
+  if (!mouse.moved) { target = 40 + 40 * Math.sin(now / 3000); maxV = .3; }
+  if (mood === "happy" && overBot()) maxV = 0;
+  const d = target - bot.x;
+  if (Math.abs(d) > 2 && maxV > 0) bot.vx += Math.sign(d) * .08;
+  bot.vx = clamp(bot.vx * .9, -maxV, maxV);
+  bot.x = clamp(bot.x + bot.vx, 1, 125); bot.dist += Math.abs(bot.vx);
+  if (mood === "celebrating" && bot.jump === 0) bot.vy = 1.1;
+  bot.jump = Math.max(0, bot.jump + bot.vy); bot.vy = bot.jump > 0 ? bot.vy - .1 : 0;
+  mouse.speed *= .92;
+
+  // colour eases into the mood's colour instead of snapping
+  const [tb, ts] = COLORS[mood].map(hex);
+  body = body.map((v, i) => v + (tb[i] - v) * .06); shade = shade.map((v, i) => v + (ts[i] - v) * .06);
+
+  drawScene(now);
+  for (let k = parts.length - 1; k >= 0; k--) {
+    const p = parts[k];
+    p.x += p.vx; p.y += p.vy; if (p.kind === "confetti") p.vy += .04;
+    if (--p.life <= 0) { parts.splice(k, 1); continue; }
+    if (p.kind === "z") glyph(p.x, p.y, ZED, p.color);
+    else if (p.kind === "heart") glyph(p.x, p.y, HEART, p.color);
+    else px(p.x, p.y, 1, 1, p.color);
+  }
+  drawBot(now);
+  requestAnimationFrame(step);
+}
+log("./pet --play");
+status();
+requestAnimationFrame(step);
+</script>
+</body>
+</html>

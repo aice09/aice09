@@ -16,6 +16,7 @@ from PIL import Image, ImageDraw
 
 USER, ORGS = "aice09", ["talaan-dev"]
 LINKEDIN = "https://www.linkedin.com/in/carlangelonievarez/"
+PET_URL = "https://aice09.github.io/aice09/"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 MANILA = timezone(timedelta(hours=8))
 NOW = datetime.now(MANILA)
@@ -103,7 +104,10 @@ def ask_claude(context, mood):
 
 # ---------- the animated bot (pixel art drawn with Pillow) ----------
 U, W, H, FRAMES = 6, 120, 25, 48  # unit px, canvas in units, frame count
-BG, FLOOR, BODY, SHADE, SCREEN = "#0d1117", "#30363d", "#5ec8c0", "#3fa39c", "#14232b"
+BG, FLOOR, SCREEN = "#0d1117", "#30363d", "#14232b"
+COLORS = {"happy": ("#5ec8c0", "#3fa39c"), "sleepy": ("#9d8df1", "#7565c9"), "focused": ("#6ea8fe", "#4a7fd0"),
+          "debugging": ("#f4a261", "#c97c3f"), "panicking": ("#ef6f6c", "#c24b48"),
+          "celebrating": ("#f6c945", "#c9a12c"), "caffeinated": ("#c08552", "#94633a")}  # same as docs/index.html
 EYE, PINK, LED_ON, LED_OFF, RACK, SLOT = "#e8fffb", "#ff9eb5", "#3ddc97", "#1f6f4f", "#2b3240", "#3b4456"
 
 
@@ -149,6 +153,7 @@ def draw_frame(mood, i):
     by = 10 - bob - jump
     step = (i // 3) % 2 if mood != "sleepy" else 0
 
+    BODY, SHADE = COLORS[mood]
     px(bx + 5, by - 2, 2, 2, SHADE)  # antenna
     px(bx + 4, by - 3, 4, 1, "#ff6b6b" if i % 8 < 4 else "#ffd166")
     px(bx, by, 12, 10, BODY)  # the square body
@@ -242,12 +247,12 @@ def main():
     write_gif(mood)
 
     days = (UTC_NOW - datetime.fromisoformat(user["created_at"].replace("Z", "+00:00"))).days
-    readme = f"""<p align="center"><img src="bot.gif" alt="A square pixel robot, currently {mood}, wandering next to a blinking server rack" width="720"></p>
+    readme = f"""<p align="center"><a href="{PET_URL}"><img src="bot.gif" alt="A square pixel robot, currently {mood}, wandering next to a blinking server rack. Click to play with it." width="720"></a></p>
 
 ```console
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
-homelabber · tech researcher · open-source contributor · professional YAML whisperer
+homelabber · tech researcher · open-source contributor
 currently: {doing}
 
 carl@homelab:~$ cat ~/.motd
@@ -273,16 +278,20 @@ carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 carl@homelab:~$ uptime
 up {days:,} days on github · {user['public_repos']} public repos · 0 regrets (approx.)
 
+carl@homelab:~$ ./pet --play
+the bot above is alive. click it: it follows your mouse, gets dizzy, naps when ignored.
+
 carl@homelab:~$ ./hire-me.sh
 looking for someone who loves infra, open source and reading the manual?
-→ linkedin, link right below (terminals can't click, i tried)
+→ linkedin: {LINKEDIN} (terminals can't click, i tried)
 ```
-
-<p align="center"><b>💼 Interested in hiring me? <a href="{LINKEDIN}">Let's talk on LinkedIn</a></b><br>
-<sub>comes with a homelab, strong opinions on YAML, and free Wi-Fi tech support for your relatives.</sub></p>
 
 <sub>this README rewrites itself every few hours. last refresh: {NOW:%Y-%m-%d %H:%M} Manila time.</sub>
 """
+    os.makedirs("docs", exist_ok=True)
+    with open("docs/mood.json", "w", encoding="utf-8") as f:  # the pet page starts in the real mood
+        json.dump({"mood": mood, "motd": motd, "says": says, "doing": doing,
+                   "updated": NOW.strftime("%Y-%m-%d %H:%M")}, f)
     with open("README.md", "w", encoding="utf-8") as f:
         f.write(readme)
     print(readme)
@@ -291,5 +300,5 @@ looking for someone who loves infra, open source and reading the manual?
 if __name__ == "__main__":
     assert clean("a`b<c>\n[d]|e") == "a b c d e"  # sanitizer strips markdown/HTML
     assert pick_mood(3, 10, 0, "PushEvent") == "panicking" and pick_mood(14, 500, 0, "") == "happy"
-    assert set(JOKES) == set(MOODS)
+    assert set(JOKES) == set(MOODS) == set(COLORS)
     main()
