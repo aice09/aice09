@@ -1,26 +1,25 @@
+<p align="center">
+  <img src="bot.svg" alt="A small pixel robot bobbing next to a blinking server rack, saying homelab jokes" width="720">
+</p>
+
 ```console
 $ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 
 $ cat ~/.motd
 curious mind. open-source soul. builder by nature.
-i build infrastructure that stays up, then let agents help run it.
 ```
 
-### 🛠️ Things I'm building
+Hi! I'm Carl. 👋
 
-| Project | What it is |
-|---|---|
-| [**Talaan**](https://github.com/talaan-dev/talaan) | LDAPv3 + SCIM directory server in Rust, with *time travel*: ask the directory what it looked like last Tuesday. Raft failover, web UI, MCP server. |
-| [**lazy-carl**](https://github.com/aice09/lazy-carl) | My Claude Code workforce: 110 specialist subagents, a CEO orchestrator, lifecycle skills and an approval gate so nothing ships without a check. |
-| [**PLM Platform**](https://github.com/aice09/plm-platform) | Project lifecycle management in Go: identity, ownership, governance and history for every project. |
-| [**PINASBUS**](https://github.com/aice09/pinasbus) | Multi-operator bus booking and operations for the Philippines. |
-| [**bmcctl**](https://github.com/aice09/bmcctl) | One offline-first CLI for servers: hardware, BMC, RAID, sensors and firmware across vendors. |
-| [**cosmos**](https://github.com/aice09/cosmos) | Observability and system mapping for operational sovereignty. |
+- 🏠 **I love homelabbing.** My electricity bill and I are no longer on speaking terms.
+- 🔬 **Passionate about technology and research.** I read docs for fun. Yes, on purpose.
+- 🐧 **Open source is my happy place.** I love using it, breaking it, fixing it and sending the fix back upstream.
+- 🤝 **Always up for contributing.** If your repo has a `good first issue`, I'm probably already reading it.
 
 ### 🧪 The lab
 
-A bare-metal Kubernetes homelab where everything above gets deployed for real:
+A bare-metal Kubernetes homelab where everything gets deployed for real:
 GitOps with Argo CD, Prometheus + Grafana + Tempo, Keycloak SSO, nightly etcd backups,
 and more USB network cards than any sane person should own.
 
@@ -28,9 +27,4 @@ and more USB network cards than any sane person should own.
 
 `Rust` · `Go` · `TypeScript` · `Python` · `PowerShell` · `Kubernetes` · `Helm` · `Argo CD` · `Prometheus` · `Grafana` · `Cloudflare` · `Claude Code`
 
-### 💬 Say hi
-
-- 🌐 [carlangelonievarez.phlopentech.org](https://carlangelonievarez.phlopentech.org/)
-- 🗣️ [Philippines Open Tech Community](https://forum.phlopentech.org/): come talk tech, infra and open source
-
-<sub>Built with agents, reviewed by a human. Usually.</sub>
+<sub>Fun fact: this robot has better uptime than my cluster.</sub>
