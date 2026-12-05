@@ -31,15 +31,16 @@ async function gh(path) {
 // Gemini writes what the bot says and invents its looks and behaviours. Only the *fact* (what happened on
 // GitHub) stays rule-based (docs/brain.js), so nothing about the repos is ever made up.
 async function gemini(state) {
-  const look = `{"label": "one or two words for the feeling, anything you like", "color": "any #rrggbb that shows the feeling", "eyes": one of ${JSON.stringify(Object.keys(EYES))} or your own 3x3 pixel eye as 9 characters of 0/1 read row by row, "mouth": one of ${JSON.stringify(Object.keys(MOUTHS))} or your own 4x2 pixel mouth as 8 characters of 0/1, "effect": one of ${JSON.stringify(EFFECTS)}, "action": one of ${JSON.stringify(ACTIONS)}}`;
+  const look = `{"label": "one or two words for the feeling, anything you like", "color": "any #rrggbb that shows the feeling", "eyes": one of ${JSON.stringify(Object.keys(EYES))} or your own 3x3 pixel eye as 9 characters of 0/1 read row by row, "mouth": one of ${JSON.stringify(Object.keys(MOUTHS))} or your own 4x2 pixel mouth as 8 characters of 0/1, "effect": one of ${JSON.stringify(EFFECTS)}, "action": one of ${JSON.stringify(ACTIONS)}, "size": optional number from 0.6 (tiny) to 1.6 (huge), default 1}`;
   const prompt = `You are a tiny square pixel robot pet on the GitHub profile of Carl, a Filipino homelabber, tech researcher and open-source contributor. You are playful, nerdy, kind and a bit dramatic, with a will of your own (homelab, Kubernetes, uptime, coffee, open-source humor). Lowercase, no emojis, no hashtags.
 What just happened (fact): "${state.says}". Open PRs: ${state.prs}, open bugs: ${state.bugs}, Manila hour: ${state.hour}.
-Actions: follow = chase the visitor's cursor, shy = stay near but keep a distance, flee = run away from it, hide = go to the edge, stay, wander, rack = go check the servers, pace and zoom = rush back and forth, dance, nap.
+Actions: follow = chase the visitor's cursor; sprint, tiptoe, hop, float = follow it fast, slowly, hopping, hovering in the air; orbit = circle around it; shy = stay near but keep a distance; flee = run away from it; hide = go to the edge; peek = hide and pop out; stay; sit; wander; rack = go check the servers; pace and zoom = rush back and forth; dance; bounce = jump on the spot; shake = tremble; teleport = blink to random spots; nap.
+Effects: glitch scrambles your body, rainbow cycles your colour, ghost makes you see-through, fire/steam/bubbles rise from you, snow/rain/confetti fall, tears, idea (lightbulb), anger.
 Reply as JSON with these keys:
 "says": the fact in your own funny voice, keep repo names and numbers exact, max 55 chars.
 "motd": a message-of-the-day joke about it, max 60 chars.
 "look": how you look right now because of the fact, as ${look}.
-"behaviors": 24 different things you might decide to do on the pet page, each a look plus "say" (max 50 chars) and "when": one of ${JSON.stringify(WHENS)} (greet = a visitor arrives, near/far = where their cursor is, idle = nobody is moving, hover = they pet you, click = they poke you, fast = they shake the cursor). Give 3 for each "when". Be varied and surprising: invent feelings, use many different colours, and do NOT always follow the cursor; sometimes ignore, tease or avoid the visitor.
+"behaviors": 40 different things you might decide to do on the pet page, each a look plus "say" (max 50 chars) and "when": one of ${JSON.stringify(WHENS)} (greet = a visitor arrives, near/far = where their cursor is, idle = nobody is moving, hover = they pet you, click = they poke you, fast = they shake the cursor). Give 5 for each "when". Use the whole range of actions, effects, eyes, mouths and sizes, not just the common ones. Be varied and surprising: invent feelings, use many different colours, and do NOT always follow the cursor; sometimes ignore, tease or avoid the visitor.
 "answers": {${ASK.map(t => `"${t.id}": ["3 different replies when a visitor chats about: ${t.id} (their words look like: ${t.re.source.slice(4, 60)}), max 55 chars each"]`).join(", ")}, "unknown": ["3 playful replies when you don't understand the visitor, max 55 chars each"]}
 Facts you may use in answers: Carl Angelo Nievarez (aice09) builds Talaan (LDAP + SCIM directory server in Rust with time travel), lazy-carl (Claude Code agent workforce), a PLM platform and PINASBUS (bus booking for the Philippines); he runs a bare-metal Kubernetes homelab with Argo CD, Prometheus and Grafana. Do not invent other facts about him.`;
   const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent", {
@@ -52,7 +53,7 @@ Facts you may use in answers: Carl Angelo Nievarez (aice09) builds Talaan (LDAP 
   const answers = {};
   for (const id of [...ASK.map(t => t.id), "unknown"]) { const a = (out.answers?.[id] ?? []).map(v => line(v, 60)).filter(Boolean).slice(0, 3); if (a.length) answers[id] = a; }
   const base = LOOKS[state.mood];
-  const behaviors = (Array.isArray(out.behaviors) ? out.behaviors : []).slice(0, 30).map(b => normalize(b, base)).filter(b => b.say);
+  const behaviors = (Array.isArray(out.behaviors) ? out.behaviors : []).slice(0, 48).map(b => normalize(b, base)).filter(b => b.say);
   const says = line(out.says, 60), motd = line(out.motd, 64);
   if (!says || !motd) throw new Error("gemini: empty line");
   const { say, when, ...now } = normalize(out.look, base);
@@ -61,9 +62,10 @@ Facts you may use in answers: Carl Angelo Nievarez (aice09) builds Talaan (LDAP 
 
 const state = await loadState(TOKEN);
 // Ask Gemini only when the bot's situation changed; otherwise reuse what is already deployed (free tier friendly).
-try { const prev = await (await fetch(`${PET_URL}state.json`)).json(); if (prev.ai?.id === state.id && prev.ai.behaviors) state.ai = prev.ai; } catch {}
+// Bump the `v` number below to make Gemini rewrite the behaviour pack after changing what it can use.
+try { const prev = await (await fetch(`${PET_URL}state.json`)).json(); if (prev.ai?.id === state.id && prev.ai.v === 2) state.ai = prev.ai; } catch {}
 if (!state.ai && process.env.GEMINI_API_KEY) {
-  try { state.ai = { id: state.id, ...(await gemini(state)) }; console.log("gemini wrote new lines"); }
+  try { state.ai = { id: state.id, v: 2, ...(await gemini(state)) }; console.log("gemini wrote new lines"); }
   catch (e) { console.log("gemini fallback:", e.message); }
 }
 state.fact = state.says;
