@@ -4,9 +4,90 @@
 export const USER = "aice09", ORG = "talaan-dev";
 export const manilaHour = () => (new Date().getUTCHours() + 8) % 24;
 
-export const COLORS = { happy: ["#5ec8c0", "#3fa39c"], sleepy: ["#9d8df1", "#7565c9"], focused: ["#6ea8fe", "#4a7fd0"],
-  debugging: ["#f4a261", "#c97c3f"], panicking: ["#ef6f6c", "#c24b48"],
-  celebrating: ["#f6c945", "#c9a12c"], caffeinated: ["#c08552", "#94633a"] };
+// ---------- looks and behaviours ----------
+// A "look" is what the bot shows: any colour, a face, an effect, and what its body does. Nothing here is a
+// closed list of moods: Gemini (in the Action) and Chrome's on-device AI (on the pet page) invent new looks,
+// and normalize() below makes whatever they return safe to draw.
+export const SCREEN = "#14232b", EYE = "#e8fffb";
+// Eyes are 3x3 pixel bitmaps (row by row); "pupil" is a white eye whose pupil can move. Custom 9-bit strings work too.
+export const EYES = { wide: "pupil", dot: "000010000", big: "111111111", ring: "111101111", happy: "010101000",
+  sleepy: "000000111", closed: "000111000", debug: "100010100", angry: "100110111", sad: "001011111",
+  dizzy: "101010101", heart: "101111010", star: "010111010" };
+const MIRRORED = new Set(["debug", "angry", "sad"]);  // drawn flipped for the right eye
+// Mouths are 4x2 pixel bitmaps. Custom 8-bit strings work too.
+export const MOUTHS = { none: "00000000", smile: "10010110", open: "01100110", flat: "11110000", frown: "01101001", tiny: "01100000", wide: "11111111" };
+export const EFFECTS = ["none", "zzz", "hearts", "confetti", "sweat", "stars", "sparks", "notes", "question", "exclaim", "coffee", "bug", "laptop", "rain"];
+// follow: chase the cursor · shy: stay near but keep a distance · flee: run from it · hide: go to the edge
+// pace/zoom: rush back and forth · rack: go check the servers · dance: jump · nap/stay: don't move · wander: stroll
+export const ACTIONS = ["follow", "shy", "stay", "wander", "flee", "hide", "rack", "pace", "zoom", "dance", "nap"];
+// When a behaviour fits: greet (visitor arrives), near/far (where the cursor is), idle (nobody moving),
+// hover (being petted), click, fast (cursor shaken), any.
+export const WHENS = ["greet", "near", "far", "idle", "hover", "click", "fast", "any"];
+
+// The looks for the rule-based moods from react(). Also the fallback when no AI is around.
+export const LOOKS = {
+  happy: { label: "happy", color: "#5ec8c0", eyes: "happy", mouth: "smile", effect: "none", action: "follow" },
+  sleepy: { label: "sleepy", color: "#9d8df1", eyes: "sleepy", mouth: "none", effect: "zzz", action: "nap" },
+  focused: { label: "focused", color: "#6ea8fe", eyes: "wide", mouth: "none", effect: "laptop", action: "follow" },
+  debugging: { label: "debugging", color: "#f4a261", eyes: "debug", mouth: "flat", effect: "bug", action: "rack" },
+  panicking: { label: "panicking", color: "#ef6f6c", eyes: "wide", mouth: "open", effect: "sweat", action: "pace" },
+  celebrating: { label: "celebrating", color: "#f6c945", eyes: "happy", mouth: "smile", effect: "confetti", action: "dance" },
+  caffeinated: { label: "caffeinated", color: "#c08552", eyes: "wide", mouth: "flat", effect: "coffee", action: "pace" },
+};
+
+// Built-in behaviours so every situation has a few options even before Gemini adds its own.
+export const DEFAULT_BEHAVIORS = [
+  { when: "greet", label: "excited", say: "a visitor! hi hi hi!", color: "#ffd166", eyes: "star", mouth: "open", effect: "sparks", action: "follow" },
+  { when: "near", label: "curious", say: "what are you pointing at?", color: "#6ea8fe", eyes: "wide", mouth: "tiny", effect: "question", action: "follow" },
+  { when: "near", label: "shy", say: "you're standing very close...", color: "#ff9eb5", eyes: "dot", mouth: "tiny", effect: "none", action: "shy" },
+  { when: "near", label: "playful", say: "catch me if you can!", color: "#7ee081", eyes: "happy", mouth: "open", effect: "sparks", action: "zoom" },
+  { when: "near", label: "aloof", say: "i'm busy. (i'm not.)", color: "#8b95a7", eyes: "closed", mouth: "flat", effect: "none", action: "stay" },
+  { when: "far", label: "lonely", say: "wait, come back!", color: "#7aa2f7", eyes: "sad", mouth: "frown", effect: "rain", action: "follow" },
+  { when: "far", label: "independent", say: "fine. i'll patrol on my own.", color: "#c3e88d", eyes: "dot", mouth: "flat", effect: "none", action: "wander" },
+  { when: "far", label: "inspecting", say: "these blinkenlights need me.", color: "#f4a261", eyes: "debug", mouth: "flat", effect: "bug", action: "rack" },
+  { when: "idle", label: "napping", say: "zz... wake me if prod breaks.", color: "#9d8df1", eyes: "sleepy", mouth: "none", effect: "zzz", action: "nap" },
+  { when: "idle", label: "bored", say: "so... quiet in here.", color: "#8b95a7", eyes: "closed", mouth: "flat", effect: "none", action: "wander" },
+  { when: "idle", label: "humming", say: "la la la, uptime song...", color: "#b388ff", eyes: "happy", mouth: "tiny", effect: "notes", action: "wander" },
+  { when: "hover", label: "loved", say: "pets accepted. uptime +1.", color: "#ff9eb5", eyes: "heart", mouth: "smile", effect: "hearts", action: "stay" },
+  { when: "hover", label: "ticklish", say: "hehe, that tickles!", color: "#5ec8c0", eyes: "happy", mouth: "open", effect: "sparks", action: "dance" },
+  { when: "hover", label: "grumpy", say: "no touching the antenna!", color: "#ef6f6c", eyes: "angry", mouth: "frown", effect: "none", action: "flee" },
+  { when: "click", label: "partying", say: "merged! shipped! confetti!", color: "#f6c945", eyes: "happy", mouth: "smile", effect: "confetti", action: "dance" },
+  { when: "click", label: "startled", say: "ah! you poked me!", color: "#ef6f6c", eyes: "big", mouth: "open", effect: "exclaim", action: "flee" },
+  { when: "click", label: "booped", say: "boop received.", color: "#ffd166", eyes: "star", mouth: "smile", effect: "sparks", action: "stay" },
+  { when: "fast", label: "dizzy", say: "too fast. i can see packets.", color: "#b388ff", eyes: "dizzy", mouth: "wide", effect: "stars", action: "stay" },
+  { when: "fast", label: "panicking", say: "who pushed to prod?!", color: "#ef6f6c", eyes: "wide", mouth: "open", effect: "sweat", action: "pace" },
+  { when: "any", label: "thinking", say: "hmm. is it dns? it's dns.", color: "#6ea8fe", eyes: "ring", mouth: "flat", effect: "question", action: "stay" },
+  { when: "any", label: "caffeinated", say: "coffee in, yaml out.", color: "#c08552", eyes: "wide", mouth: "flat", effect: "coffee", action: "pace" },
+];
+
+const rgbOf = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const hexOf = c => "#" + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+export const lum = c => (Array.isArray(c) ? c : rgbOf(c)).reduce((s, v, i) => s + v * [0.299, 0.587, 0.114][i], 0);
+export const shade = h => hexOf(rgbOf(h).map(v => v * 0.75));
+
+// Anything an AI returns goes through here before it is drawn or shown on a public page:
+// unknown values fall back to `base`, text is one bounded line, colours must be real hex and visible on the dark screen.
+export function normalize(b, base = LOOKS.happy) {
+  b = b && typeof b === "object" ? b : {};
+  const text = (v, n) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+  const num = (v, d, lo, hi) => Math.max(lo, Math.min(hi, Number(v) || d));
+  let color = /^#[0-9a-f]{6}$/i.test(b.color) ? b.color.toLowerCase() : base.color;
+  if (lum(color) < 70) color = hexOf(rgbOf(color).map(v => v + (255 - v) * 0.45));  // too dark to see: lighten
+  return {
+    label: text(b.label, 18).toLowerCase().replace(/[^a-z0-9 '-]/g, "").trim() || base.label, say: text(b.say, 70), color,
+    eyes: Object.hasOwn(EYES, b.eyes) || /^[01]{9}$/.test(b.eyes) ? b.eyes : base.eyes,
+    mouth: Object.hasOwn(MOUTHS, b.mouth) || /^[01]{8}$/.test(b.mouth) ? b.mouth : base.mouth,
+    effect: EFFECTS.includes(b.effect) ? b.effect : base.effect,
+    action: ACTIONS.includes(b.action) ? b.action : base.action,
+    when: WHENS.includes(b.when) ? b.when : "any",
+    speed: num(b.speed, 1, 0.3, 1.8), secs: num(b.secs, 8, 3, 20),
+  };
+}
+export const eyeBits = (eyes, right) => {
+  const bits = EYES[eyes] ?? eyes;
+  return right && MIRRORED.has(eyes) ? bits.match(/.{3}/g).map(r => [...r].reverse().join("")).join("") : bits;
+};
+export const mouthBits = mouth => MOUTHS[mouth] ?? mouth;
 
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const cut = (s, n) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
@@ -39,37 +120,38 @@ export function react({ events, bugs, prs }, hour) {
 
 const greet = hour => (hour < 5 ? `up late too? it's ${hour || 12}am in manila` : `good ${hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening"} from manila`);
 
-// ---------- the SVG ----------
+// ---------- the SVG (README bot) ----------
 export function svg(s) {
-  const [B, S] = COLORS[s.mood];
+  const L = normalize(s.look, LOOKS[s.mood] ?? LOOKS.happy);
+  const B = L.color, S = shade(B), ink = lum(B) > 140 ? SCREEN : EYE;
   const r = (x, y, w, h, c, cls = "") => `<rect x="${x * 6}" y="${y * 6}" width="${w * 6}" height="${h * 6}" fill="${c}"${cls ? ` class="${cls}"` : ""}/>`;
-  const eyes = (ex, right) => ({
-    happy: r(ex + 1, 2, 1, 1, "#e8fffb") + r(ex, 3, 1, 1, "#e8fffb") + r(ex + 2, 3, 1, 1, "#e8fffb"),
-    celebrating: r(ex + 1, 2, 1, 1, "#e8fffb") + r(ex, 3, 1, 1, "#e8fffb") + r(ex + 2, 3, 1, 1, "#e8fffb"),
-    sleepy: r(ex, 4, 3, 1, "#e8fffb"),
-    debugging: r(right ? ex + 2 : ex, 2, 1, 1, "#e8fffb") + r(ex + 1, 3, 1, 1, "#e8fffb") + r(right ? ex + 2 : ex, 4, 1, 1, "#e8fffb"),
-    panicking: r(ex, 2, 3, 3, "#e8fffb") + r(ex + 1, 3, 1, 1, "#14232b", "spin"),
-    caffeinated: r(ex, 2, 3, 3, "#e8fffb") + r(ex + 1, 3, 1, 1, "#14232b", "jit"),
-    focused: r(ex, 2, 3, 3, "#e8fffb") + r(ex + 2, 3, 1, 1, "#14232b"),
-  })[s.mood];
+  const bitmap = (bits, w, x, y, c) => [...bits].map((v, i) => (v === "1" ? r(x + (i % w), y + Math.floor(i / w), 1, 1, c) : "")).join("");
+  const eye = (ex, right) => {
+    const bits = eyeBits(L.eyes, right);
+    if (bits !== "pupil") return bitmap(bits, 3, ex, 2, EYE);
+    return r(ex, 2, 3, 3, EYE) + r(ex + 1, 3, 1, 1, SCREEN, L.effect === "sweat" ? "spin" : L.effect === "coffee" ? "jit" : "");
+  };
+  const float = (ch, color) => [0, 1, 2].map(k => `<text class="z" style="animation-delay:${k}s" x="${84 + k * 10}" y="-4" fill="${color}" font-size="16">${ch}</text>`).join("");
+  const stars = r(-2, -4, 1, 1, "#ffd166", "star") + r(13, -4, 1, 1, "#ffd166", "star s2");
+  const fall = colors => [...Array(14)].map((_, k) => `<rect class="conf" style="animation-delay:${(k % 7) * .2}s" x="${(k * 37) % 120 - 30}" y="-40" width="6" height="6" fill="${colors[k % colors.length]}"/>`).join("");
   const extras = {
-    sleepy: [0, 1, 2].map(k => `<text class="z" style="animation-delay:${k}s" x="${84 + k * 10}" y="-4" fill="#e8fffb" font-size="16">z</text>`).join(""),
-    celebrating: [...Array(14)].map((_, k) => `<rect class="conf" style="animation-delay:${(k % 7) * .2}s" x="${(k * 37) % 120 - 30}" y="-40" width="6" height="6" fill="${["#ffd166", "#ff9eb5", "#7aa2f7", "#3ddc97"][k % 4]}"/>`).join(""),
-    panicking: r(12.5, 1, 1, 1, "#7aa2f7", "drop") + r(-2, -4, 1, 1, "#ffd166", "star") + r(13, -4, 1, 1, "#ffd166", "star s2"),
-    caffeinated: r(13, 5, 2, 2, "#c69c6d") + r(15, 5.5, .5, 1, "#c69c6d"),
-    focused: r(13, 7, 3, 2, "#7aa2f7"),
-    debugging: `<g class="bug">${r(17, 11, 2, 1, "#ff6b6b")}${r(17, 10.5, .5, .5, "#ff6b6b")}</g>`,
-    happy: r(1, 7, 1, 1, "#ff9eb5") + r(10, 7, 1, 1, "#ff9eb5"),
-  }[s.mood];
-  const mouth = ["happy", "celebrating"].includes(s.mood) ? r(5, 7, 2, 1, "#ff9eb5") : s.mood === "panicking" ? r(5, 7, 2, 2, "#14232b") : "";
-  const armY = s.mood === "celebrating" ? 2 : 5;
-  const walk = { sleepy: "none", panicking: "walk 2.4s ease-in-out infinite alternate", caffeinated: "walk 3s linear infinite alternate" }[s.mood] ?? "walk 6s ease-in-out infinite alternate";
+    none: "", zzz: float("z", EYE), hearts: float("♥", "#ff9eb5"), notes: float("♪", "#b388ff"),
+    question: float("?", "#ffd166"), exclaim: float("!", "#ffd166"),
+    confetti: fall(["#ffd166", "#ff9eb5", "#7aa2f7", "#3ddc97"]), rain: fall(["#7aa2f7"]),
+    sweat: r(12.5, 1, 1, 1, "#7aa2f7", "drop") + stars, stars, sparks: stars,
+    coffee: r(13, 5, 2, 2, "#c69c6d") + r(15, 5.5, .5, 1, "#c69c6d"),
+    laptop: r(13, 7, 3, 2, "#7aa2f7"),
+    bug: `<g class="bug">${r(17, 11, 2, 1, "#ff6b6b")}${r(17, 10.5, .5, .5, "#ff6b6b")}</g>`,
+  }[L.effect];
+  const still = ["stay", "nap", "dance", "hide"].includes(L.action), fast = ["pace", "zoom", "flee"].includes(L.action);
+  const walk = still ? "none" : `walk ${fast ? 2.4 : 6}s ease-in-out infinite alternate`;
+  const armY = L.action === "dance" ? 2 : 5;
   const hello = `hi there! ${greet(s.hour)}`;
   const bubbleW = Math.max(hello.length, s.says.length) * 8.6 + 28;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="190" viewBox="0 0 720 190" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" shape-rendering="crispEdges">
 <style>
-.bot{animation:${walk}}.body{animation:bob .5s steps(2) infinite${s.mood === "celebrating" ? ",jump .8s ease-out infinite" : ""}}
+.bot{animation:${walk}}.body{animation:bob .5s steps(2) infinite${L.action === "dance" ? ",jump .8s ease-out infinite" : ""}}
 .blink{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
 .led{animation:led 1s steps(1) infinite}.l2{animation-delay:.3s}.l3{animation-delay:.6s}
 .ant{animation:ant 1s steps(1) infinite}.z{animation:z 3s linear infinite;opacity:0}
@@ -93,12 +175,12 @@ export function svg(s) {
 <rect x="0" y="162" width="720" height="4" fill="#30363d"/>
 <g transform="translate(626,30)">
   <rect width="78" height="132" fill="#2b3240"/>
-  ${[0, 1, 2, 3, 4].map(k => `<rect x="6" y="${8 + k * 24}" width="66" height="16" fill="#3b4456"/><rect class="led l${(k % 3) + 1}" x="12" y="${14 + k * 24}" width="6" height="4" fill="${s.mood === "debugging" ? "#ffd166" : "#3ddc97"}"/><rect class="led l${((k + 1) % 3) + 1}" x="22" y="${14 + k * 24}" width="6" height="4" fill="#3ddc97"/>`).join("")}
+  ${[0, 1, 2, 3, 4].map(k => `<rect x="6" y="${8 + k * 24}" width="66" height="16" fill="#3b4456"/><rect class="led l${(k % 3) + 1}" x="12" y="${14 + k * 24}" width="6" height="4" fill="${L.effect === "bug" ? "#ffd166" : "#3ddc97"}"/><rect class="led l${((k + 1) % 3) + 1}" x="22" y="${14 + k * 24}" width="6" height="4" fill="#3ddc97"/>`).join("")}
 </g>
 <g class="bot"><g transform="translate(30,90)"><g class="body">
   ${r(5, -2, 2, 2, S)}${r(4, -3, 4, 1, "#ff6b6b", "ant")}
-  ${r(0, 0, 12, 10, B)}${r(11, 0, 1, 10, S)}${r(1, 1, 10, 5, "#14232b")}
-  <g class="blink">${eyes(2, false)}${eyes(7, true)}</g>${mouth}
+  ${r(0, 0, 12, 10, B)}${r(11, 0, 1, 10, S)}${r(1, 1, 10, 5, SCREEN)}
+  <g class="blink">${eye(2, false)}${eye(7, true)}</g>${bitmap(mouthBits(L.mouth), 4, 4, 7, ink)}
   ${r(-1, armY, 1, 3, S)}${r(12, armY, 1, 3, S)}${r(2, 10, 2, 2, S)}${r(8, 10, 2, 2, S)}
   ${extras}
 </g></g></g>
@@ -107,10 +189,9 @@ export function svg(s) {
   <text class="m1" x="14" y="22" font-size="14" fill="#e6edf3">${esc(hello)}</text>
   <text class="m2" x="14" y="22" font-size="14" fill="#e6edf3">${esc(s.says)}</text>
 </g>
-<text x="14" y="184" font-size="12" fill="#8b95a7">mood: ${s.mood} · open PRs: ${s.prs} · bugs: ${s.bugs} · last: ${esc(s.last)} · click me to play</text>
+<text x="14" y="184" font-size="12" fill="#8b95a7">feeling: ${esc(L.label)} · open PRs: ${s.prs} · bugs: ${s.bugs} · last: ${esc(s.last)} · click me to play</text>
 </svg>`;
 }
-
 
 // Fetch what the bot reacts to. token is optional (the Action passes one; browsers go without).
 export async function loadState(token) {
