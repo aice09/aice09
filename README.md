@@ -2,14 +2,14 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor · professional YAML whisperer
-currently: pushing to aice09/plm-platform (35m ago)
+currently: pushing to aice09/plm-platform (37m ago)
 
 carl@homelab:~$ cat ~/.motd
-it's always DNS. even when it isn't, it's DNS.
+merged. shipped. nobody touch prod.
 
 carl@homelab:~$ bot --status
-   [>_<]         mood : debugging
-  \|___|/        says : "found the bug. it was me. again."
+   \[^o^]/       mood : celebrating
+   |___|         says : "another PR upstream. open source wins again."
    d   b         brain: offline joke stash (AI was napping)
 
 carl@homelab:~$ cat ~/about.txt
@@ -35,4 +35,4 @@ carl@homelab:~$ uptime
 up 4,023 days on github · 99 public repos · 0 regrets (approx.)
 ```
 
-<sub>this README rewrites itself every few hours. last refresh: 2026-12-06 00:48 Manila time.</sub>
+<sub>this README rewrites itself every few hours. last refresh: 2026-12-06 00:49 Manila time.</sub>
