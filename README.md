@@ -4,7 +4,7 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: opening PRs on talaan-dev/talaan-e2e (2h ago)
+currently: opening PRs on talaan-dev/talaan-e2e (3h ago)
 
 carl@homelab:~$ cat ~/.motd
 5 am tests running so clean you could eat pan de sal off em
@@ -17,14 +17,14 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-talaan-e2e                1/1    Running           5         2h
-docs                      1/1    Running           1         2h
-talaan                    1/1    Running           6         3h
-grafana-to-prom-rules     1/1    Running           0         3h
-talaan-raft               1/1    Running           0         4h
-agentarium                1/1    Running           0         9h
-talaan-store-redb         1/1    Running           2         12h
-talaan-core               1/1    Running           2         14h
+talaan-e2e                1/1    Running           5         3h
+docs                      1/1    Running           1         3h
+talaan                    1/1    Running           6         4h
+grafana-to-prom-rules     1/1    Running           0         5h
+talaan-raft               1/1    Running           0         6h
+agentarium                1/1    Running           0         10h
+talaan-store-redb         1/1    Running           2         14h
+talaan-core               1/1    Running           2         15h
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-07 05:27 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-07 06:46 Manila time.</sub>
