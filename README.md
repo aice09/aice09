@@ -4,7 +4,7 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: pushing to aice09/philippine-research-index (16h ago)
+currently: pushing to aice09/philippine-research-index (17h ago)
 
 carl@homelab:~$ cat ~/.motd
 git fetch --all --caffeine. 38 reviews before lunch.
@@ -17,8 +17,8 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-philippine-research-index 1/1    Running           0         16h
-talaan-replica            1/1    Running           1         19h
+philippine-research-index 1/1    Running           0         17h
+talaan-replica            1/1    Running           1         21h
 talaan-migrate            1/1    Running           1         1d
 talaan-web-tailwind       1/1    Running           2         1d
 talaan-web                1/1    Running           2         1d
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-08 18:55 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-08 20:26 Manila time.</sub>
