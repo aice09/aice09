@@ -19,7 +19,7 @@ carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open i
 NAME                      READY  STATUS            RESTARTS  AGE
 philippine-research-index 1/1    Running           0         1d
 talaan-replica            1/1    Running           1         1d
-talaan-migrate            1/1    Running           1         1d
+talaan-migrate            0/1    Completed         1         2d
 talaan-web-tailwind       0/1    Completed         2         2d
 talaan-web                0/1    Completed         2         2d
 talaan-raft               0/1    Completed         1         2d
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-09 15:57 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-09 19:18 Manila time.</sub>
