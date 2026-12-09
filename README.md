@@ -20,11 +20,11 @@ NAME                      READY  STATUS            RESTARTS  AGE
 philippine-research-index 1/1    Running           0         1d
 talaan-replica            1/1    Running           1         1d
 talaan-migrate            1/1    Running           1         1d
-talaan-web-tailwind       1/1    Running           2         1d
-talaan-web                1/1    Running           2         1d
-talaan-raft               1/1    Running           1         1d
-talaan-ldap               1/1    Running           1         1d
-talaan-core               1/1    Running           1         1d
+talaan-web-tailwind       0/1    Completed         2         2d
+talaan-web                0/1    Completed         2         2d
+talaan-raft               0/1    Completed         1         2d
+talaan-ldap               0/1    Completed         1         2d
+talaan-core               0/1    Completed         1         2d
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -38,7 +38,7 @@ drwxr-xr-x    2 repos  go/
 drwxr-xr-x    ∞ cups   coffee/        # the real runtime
 
 carl@homelab:~$ uptime
-up 4,026 days on github · 102 public repos · 0 regrets (approx.)
+up 4,027 days on github · 102 public repos · 0 regrets (approx.)
 
 carl@homelab:~$ ./pet --play
 the bot above watches my repos: releases, PRs, pushes, bug labels. click it to play.
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-09 07:41 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-09 15:57 Manila time.</sub>
