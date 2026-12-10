@@ -4,7 +4,7 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: starring cloudflare/skills (4h ago)
+currently: starring cloudflare/skills (8h ago)
 
 carl@homelab:~$ cat ~/.motd
 git fetch --all --caffeine. 38 reviews before lunch.
@@ -23,8 +23,8 @@ talaan-migrate            0/1    Completed         1         2d
 talaan-web-tailwind       0/1    Completed         2         2d
 talaan-web                0/1    Completed         2         2d
 talaan-raft               0/1    Completed         1         2d
-talaan-ldap               0/1    Completed         1         2d
-talaan-core               0/1    Completed         1         2d
+talaan-ldap               0/1    Completed         1         3d
+talaan-core               0/1    Completed         1         3d
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -38,7 +38,7 @@ drwxr-xr-x    2 repos  go/
 drwxr-xr-x    ∞ cups   coffee/        # the real runtime
 
 carl@homelab:~$ uptime
-up 4,027 days on github · 102 public repos · 0 regrets (approx.)
+up 4,028 days on github · 102 public repos · 0 regrets (approx.)
 
 carl@homelab:~$ ./pet --play
 the bot above watches my repos: releases, PRs, pushes, bug labels. click it to play.
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-10 07:05 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-10 10:59 Manila time.</sub>
