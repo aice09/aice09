@@ -4,7 +4,7 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: starring cloudflare/skills (8h ago)
+currently: starring cloudflare/skills (17h ago)
 
 carl@homelab:~$ cat ~/.motd
 git fetch --all --caffeine. 38 reviews before lunch.
@@ -19,10 +19,10 @@ carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open i
 NAME                      READY  STATUS            RESTARTS  AGE
 philippine-research-index 0/1    Completed         0         2d
 talaan-replica            0/1    Completed         1         2d
-talaan-migrate            0/1    Completed         1         2d
-talaan-web-tailwind       0/1    Completed         2         2d
-talaan-web                0/1    Completed         2         2d
-talaan-raft               0/1    Completed         1         2d
+talaan-migrate            0/1    Completed         1         3d
+talaan-web-tailwind       0/1    Completed         2         3d
+talaan-web                0/1    Completed         2         3d
+talaan-raft               0/1    Completed         1         3d
 talaan-ldap               0/1    Completed         1         3d
 talaan-core               0/1    Completed         1         3d
 
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-10 10:59 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-10 19:14 Manila time.</sub>
