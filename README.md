@@ -4,10 +4,10 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: triaging aice09/aninipot-e2e (4h ago)
+currently: opening PRs on talaan-dev/talaan (10h ago)
 
 carl@homelab:~$ cat ~/.motd
-closed pr #43 on aninipot-e2e, 33 left to obsess over
+coffee in, YAML out.
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,14 +17,14 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-aninipot-e2e              1/1    Running           0         4h
-aninipot                  1/1    Running           0         4h
-talaan                    1/1    Running           4         5h
-docs                      1/1    Running           2         5h
-talaan-ldap               1/1    Running           0         5h
-talaan-raft               1/1    Running           1         7h
-helm-charts               1/1    Running           1         7h
-talaan-migrate            1/1    Running           0         8h
+aninipot-e2e              1/1    Running           0         9h
+aninipot                  1/1    Running           0         9h
+talaan                    1/1    Running           4         10h
+docs                      1/1    Running           2         10h
+talaan-ldap               1/1    Running           0         11h
+talaan-raft               1/1    Running           1         12h
+helm-charts               1/1    Running           1         12h
+talaan-migrate            1/1    Running           0         13h
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-12 13:52 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-12 19:02 Manila time.</sub>
