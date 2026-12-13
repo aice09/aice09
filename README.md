@@ -4,10 +4,10 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: triaging aice09/aninipot-e2e (3h ago)
+currently: opening PRs on talaan-dev/talaan-api (1h ago)
 
 carl@homelab:~$ cat ~/.motd
-morning tests passed, time for barako and k8s pods
+categorized, organized, still waiting for review.
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,14 +17,14 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-aninipot-e2e              1/1    Running           0         3h
-aninipot                  1/1    Running           0         3h
-talaan                    1/1    Running           4         23h
+talaan-api                1/1    Running           1         1h
+aninipot-e2e              1/1    Running           0         6h
+aninipot                  1/1    Running           0         6h
+talaan                    1/1    Running           4         1d
 docs                      1/1    Running           2         1d
 talaan-ldap               1/1    Running           0         1d
 talaan-raft               1/1    Running           1         1d
 helm-charts               1/1    Running           1         1d
-talaan-migrate            1/1    Running           0         1d
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-13 08:08 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-13 10:44 Manila time.</sub>
