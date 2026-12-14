@@ -4,10 +4,10 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: triaging aice09/aninipot-e2e (19m ago)
+currently: opening PRs on talaan-dev/talaan-web-tailwind (44m ago)
 
 carl@homelab:~$ cat ~/.motd
-closed at midnight. e2e tests rest, servers never sleep.
+new label applied. forty-eight prs still waiting.
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,14 +17,14 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-aninipot-e2e              1/1    Running           0         19m
-aninipot                  1/1    Running           0         22m
-talaan                    1/1    Running           9         2h
-talaan-core               1/1    Running           1         2h
-talaan-metrics            1/1    Running           1         3h
-docs                      1/1    Running           2         6h
-talaan-ldap               1/1    Running           0         6h
-talaan-raft               1/1    Running           1         7h
+talaan-web-tailwind       1/1    Running           2         44m
+talaan-web                1/1    Running           2         1h
+talaan-raft               1/1    Running           1         4h
+talaan-store-redb         1/1    Running           2         7h
+talaan-ldap               1/1    Running           1         8h
+talaan-metrics            1/1    Running           1         10h
+talaan-e2e                1/1    Running           6         11h
+aninipot-e2e              1/1    Running           0         11h
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -38,7 +38,7 @@ drwxr-xr-x    2 repos  go-template/
 drwxr-xr-x    ∞ cups   coffee/        # the real runtime
 
 carl@homelab:~$ uptime
-up 4,031 days on github · 105 public repos · 0 regrets (approx.)
+up 4,032 days on github · 105 public repos · 0 regrets (approx.)
 
 carl@homelab:~$ ./pet --play
 the bot above watches my repos: releases, PRs, pushes, bug labels. click it to play.
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-14 00:44 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-14 14:27 Manila time.</sub>
