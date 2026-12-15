@@ -4,7 +4,7 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: creating stuff in talaan-dev/talaan-web-tailwind (21h ago)
+currently: creating stuff in talaan-dev/talaan-web-tailwind (23h ago)
 
 carl@homelab:~$ cat ~/.motd
 reviewing 48 prs requires barako beans at kernel level
@@ -17,8 +17,8 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-talaan-web-tailwind       1/1    Running           2         21h
-talaan-web                1/1    Running           2         22h
+talaan-web-tailwind       1/1    Running           2         23h
+talaan-web                1/1    Running           2         1d
 talaan-raft               1/1    Running           1         1d
 talaan-store-redb         1/1    Running           2         1d
 talaan-ldap               1/1    Running           1         1d
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-15 10:52 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-15 13:04 Manila time.</sub>
