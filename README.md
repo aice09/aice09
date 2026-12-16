@@ -17,14 +17,14 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
+philippine-research-index 1/1    Running           0         3h
 talaan-web-tailwind       1/1    Running           2         1d
 talaan-web                1/1    Running           2         1d
-talaan-raft               1/1    Running           1         1d
-talaan-store-redb         1/1    Running           2         1d
+talaan-raft               0/1    Completed         1         2d
+talaan-store-redb         0/1    Completed         2         2d
 talaan-ldap               0/1    Completed         1         2d
 talaan-metrics            0/1    Completed         1         2d
 talaan-e2e                0/1    Completed         6         2d
-aninipot-e2e              0/1    Completed         0         2d
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -38,7 +38,7 @@ drwxr-xr-x    2 repos  go-template/
 drwxr-xr-x    ∞ cups   coffee/        # the real runtime
 
 carl@homelab:~$ uptime
-up 4,033 days on github · 105 public repos · 0 regrets (approx.)
+up 4,034 days on github · 105 public repos · 0 regrets (approx.)
 
 carl@homelab:~$ ./pet --play
 the bot above watches my repos: releases, PRs, pushes, bug labels. click it to play.
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-16 06:15 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-16 11:43 Manila time.</sub>
