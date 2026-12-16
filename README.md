@@ -7,7 +7,7 @@ homelabber · tech researcher · open-source contributor
 currently: creating stuff in talaan-dev/talaan-web-tailwind (2d ago)
 
 carl@homelab:~$ cat ~/.motd
-reviewing 48 prs requires barako beans at kernel level
+it is 3am in manila, the cluster sleeps and so should you
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,14 +17,14 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-philippine-research-index 1/1    Running           0         15h
+philippine-research-index 1/1    Running           0         19h
 talaan-web-tailwind       0/1    Completed         2         2d
 talaan-web                0/1    Completed         2         2d
 talaan-raft               0/1    Completed         1         2d
 talaan-store-redb         0/1    Completed         2         2d
 talaan-ldap               0/1    Completed         1         2d
 talaan-metrics            0/1    Completed         1         2d
-talaan-e2e                0/1    Completed         6         2d
+talaan-e2e                0/1    Completed         6         3d
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-16 23:23 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-17 03:43 Manila time.</sub>
