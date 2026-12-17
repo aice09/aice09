@@ -4,7 +4,7 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: pushing to aice09/kubesleep (4h ago)
+currently: pushing to aice09/kubesleep (5h ago)
 
 carl@homelab:~$ cat ~/.motd
 reviewing 48 prs requires barako beans at kernel level
@@ -17,7 +17,7 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-kubesleep                 1/1    Running           0         4h
+kubesleep                 1/1    Running           0         5h
 philippine-research-index 1/1    Running           0         1d
 talaan-web-tailwind       0/1    Completed         2         3d
 talaan-web                0/1    Completed         2         3d
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-17 13:50 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-17 15:07 Manila time.</sub>
