@@ -4,10 +4,10 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: pushing to aice09/kubesleep (1d ago)
+currently: opening PRs on talaan-dev/talaan-raft (1m ago)
 
 carl@homelab:~$ cat ~/.motd
-it is 2am in manila. the homelab fans whisper lullabies.
+who votes for raft leader at 4am? sleep is optional.
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,14 +17,14 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
+docs                      1/1    Running           2         0m
+talaan                    1/1    Running           9         0m
+talaan-raft               1/1    Running           2         1m
 kubesleep                 1/1    Running           0         1d
 philippine-research-index 0/1    Completed         0         2d
 talaan-web-tailwind       0/1    Completed         2         4d
 talaan-web                0/1    Completed         2         4d
-talaan-raft               0/1    Completed         1         4d
 talaan-store-redb         0/1    Completed         2         4d
-talaan-ldap               0/1    Completed         1         4d
-talaan-metrics            0/1    Completed         1         4d
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-19 02:42 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-19 04:31 Manila time.</sub>
