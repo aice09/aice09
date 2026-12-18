@@ -4,10 +4,10 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: opening PRs on talaan-dev/talaan-raft (1m ago)
+currently: opening PRs on talaan-dev/talaan (12m ago)
 
 carl@homelab:~$ cat ~/.motd
-who votes for raft leader at 4am? sleep is optional.
+release day! the changelog is a love letter.
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,9 +17,9 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-docs                      1/1    Running           2         0m
-talaan                    1/1    Running           9         0m
-talaan-raft               1/1    Running           2         1m
+talaan                    1/1    Running           10        13m
+docs                      1/1    Running           2         13m
+talaan-raft               1/1    Running           1         1h
 kubesleep                 1/1    Running           0         1d
 philippine-research-index 0/1    Completed         0         2d
 talaan-web-tailwind       0/1    Completed         2         4d
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-19 04:31 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-19 06:26 Manila time.</sub>
