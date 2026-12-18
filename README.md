@@ -4,10 +4,10 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: pushing to aice09/kubesleep (21h ago)
+currently: pushing to aice09/kubesleep (1d ago)
 
 carl@homelab:~$ cat ~/.motd
-my ci pipeline is screaming and so am i.
+it is 2am in manila. the homelab fans whisper lullabies.
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,7 +17,7 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-kubesleep                 1/1    Running           0         21h
+kubesleep                 1/1    Running           0         1d
 philippine-research-index 0/1    Completed         0         2d
 talaan-web-tailwind       0/1    Completed         2         4d
 talaan-web                0/1    Completed         2         4d
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-18 23:00 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-19 02:42 Manila time.</sub>
