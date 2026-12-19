@@ -4,10 +4,10 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: opening PRs on talaan-dev/docs (2h ago)
+currently: opening PRs on talaan-dev/docs (6h ago)
 
 carl@homelab:~$ cat ~/.motd
-merged. shipped. nobody touch prod.
+v0.8.0 is live, time travel your directory trees now
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,14 +17,14 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-docs                      1/1    Running           1         2h
-helm-charts               1/1    Running           1         2h
-talaan                    1/1    Running           9         2h
-talaan-raft               1/1    Running           1         4h
+docs                      1/1    Running           1         6h
+helm-charts               1/1    Running           1         6h
+talaan                    1/1    Running           9         6h
+talaan-raft               1/1    Running           1         8h
 kubesleep                 1/1    Running           0         1d
 philippine-research-index 0/1    Completed         0         3d
 talaan-web-tailwind       0/1    Completed         2         4d
-talaan-web                0/1    Completed         2         4d
+talaan-web                0/1    Completed         2         5d
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-19 09:30 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-19 13:11 Manila time.</sub>
