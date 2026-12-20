@@ -4,10 +4,10 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: opening PRs on talaan-dev/talaan-webhook (3h ago)
+currently: opening PRs on talaan-dev/talaan-otel (4h ago)
 
 carl@homelab:~$ cat ~/.motd
-label applied now someone please review before lunch
+new tag on telemetry, now tracing your cursor latency
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,14 +17,14 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-talaan-webhook            1/1    Running           4         3h
-talaan-scim               1/1    Running           3         4h
-talaan-api                1/1    Running           3         5h
+talaan-otel               1/1    Running           2         4h
+talaan-webhook            1/1    Running           4         10h
+talaan-scim               1/1    Running           3         10h
+talaan-api                1/1    Running           3         12h
 docs                      1/1    Running           1         1d
 helm-charts               1/1    Running           1         1d
 talaan                    1/1    Running           9         1d
 talaan-raft               1/1    Running           1         1d
-kubesleep                 0/1    Completed         0         2d
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-20 15:22 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-20 21:35 Manila time.</sub>
