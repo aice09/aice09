@@ -4,7 +4,7 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: commenting on talaan-dev/talaan-e2e (43m ago)
+currently: commenting on talaan-dev/talaan-e2e (1h ago)
 
 carl@homelab:~$ cat ~/.motd
 who tags prs at 4 am? a true homelab creature.
@@ -17,13 +17,13 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-talaan-e2e                1/1    Running           7         43m
-talaan                    1/1    Running           10        5h
-talaan-metrics            1/1    Running           1         6h
-talaan-otel               1/1    Running           2         10h
-talaan-webhook            1/1    Running           4         16h
+talaan-e2e                1/1    Running           7         1h
+talaan                    1/1    Running           10        6h
+talaan-metrics            1/1    Running           1         7h
+talaan-otel               1/1    Running           2         11h
+talaan-webhook            1/1    Running           4         17h
 talaan-scim               1/1    Running           3         17h
-talaan-api                1/1    Running           3         18h
+talaan-api                1/1    Running           3         19h
 docs                      1/1    Running           1         1d
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-21 04:06 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-21 04:52 Manila time.</sub>
