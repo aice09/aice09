@@ -4,10 +4,10 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: opening PRs on talaan-dev/talaan-web (1h ago)
+currently: opening PRs on talaan-dev/talaan-migrate (1h ago)
 
 carl@homelab:~$ cat ~/.motd
-59 pull requests walking into a bar, zero bugs found.
+slapping tags on things is basically engineering right?
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,14 +17,14 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-talaan-web                1/1    Running           2         1h
-talaan-raft               1/1    Running           1         3h
-talaan-ldap               1/1    Running           3         8h
-talaan-e2e                1/1    Running           7         10h
-talaan                    1/1    Running           10        14h
-talaan-metrics            1/1    Running           1         15h
-talaan-otel               1/1    Running           2         20h
-talaan-webhook            1/1    Running           4         1d
+talaan-migrate            1/1    Running           1         1h
+talaan-web-tailwind       1/1    Running           3         5h
+talaan-web                1/1    Running           2         6h
+talaan-raft               1/1    Running           1         9h
+talaan-ldap               1/1    Running           3         14h
+talaan-e2e                1/1    Running           7         16h
+talaan                    1/1    Running           10        20h
+talaan-metrics            1/1    Running           1         21h
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-21 13:39 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-21 19:38 Manila time.</sub>
