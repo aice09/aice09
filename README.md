@@ -4,7 +4,7 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: shipping aice09/ch397_linux (14h ago)
+currently: shipping aice09/ch397_linux (19h ago)
 
 carl@homelab:~$ cat ~/.motd
 zero open bugs and a fresh kernel driver release
@@ -17,10 +17,10 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-talaan-proxy              1/1    Running           1         17h
-talaan-replica            1/1    Running           3         20h
-talaan-gateway            1/1    Running           1         22h
-talaan-mcp                1/1    Running           1         22h
+talaan-proxy              1/1    Running           1         22h
+talaan-replica            1/1    Running           3         1d
+talaan-gateway            1/1    Running           1         1d
+talaan-mcp                1/1    Running           1         1d
 talaan-migrate            1/1    Running           1         1d
 talaan-web-tailwind       1/1    Running           3         1d
 talaan-web                1/1    Running           2         1d
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-22 19:35 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-23 00:30 Manila time.</sub>
