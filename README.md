@@ -4,7 +4,7 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: shipping aice09/ch397_linux (5h ago)
+currently: shipping aice09/ch397_linux (12h ago)
 
 carl@homelab:~$ cat ~/.motd
 zero open bugs and a fresh kernel driver release
@@ -17,13 +17,13 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-talaan-proxy              1/1    Running           1         8h
-talaan-replica            1/1    Running           3         11h
-talaan-gateway            1/1    Running           1         12h
-talaan-mcp                1/1    Running           1         13h
-talaan-migrate            1/1    Running           1         16h
-talaan-web-tailwind       1/1    Running           3         20h
-talaan-web                1/1    Running           2         21h
+talaan-proxy              1/1    Running           1         14h
+talaan-replica            1/1    Running           3         17h
+talaan-gateway            1/1    Running           1         19h
+talaan-mcp                1/1    Running           1         20h
+talaan-migrate            1/1    Running           1         23h
+talaan-web-tailwind       1/1    Running           3         1d
+talaan-web                1/1    Running           2         1d
 talaan-raft               1/1    Running           1         1d
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-22 10:15 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-22 16:59 Manila time.</sub>
