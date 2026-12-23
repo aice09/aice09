@@ -4,7 +4,7 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: pushing to aice09/ceph-operations-handbook-repository (6h ago)
+currently: pushing to aice09/ceph-operations-handbook-repository (12h ago)
 
 carl@homelab:~$ cat ~/.motd
 eight in the morning and already drowning in git diffs.
@@ -17,14 +17,14 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-ceph-operations-handbook- 1/1    Running           0         5h
+ceph-operations-handbook- 1/1    Running           0         12h
 talaan-proxy              1/1    Running           1         1d
 talaan-replica            1/1    Running           3         1d
 talaan-gateway            1/1    Running           1         1d
 talaan-mcp                1/1    Running           1         1d
 talaan-migrate            1/1    Running           1         1d
-talaan-web-tailwind       1/1    Running           3         1d
-talaan-web                1/1    Running           2         1d
+talaan-web-tailwind       0/1    Completed         3         2d
+talaan-web                0/1    Completed         2         2d
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-23 09:43 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-23 15:51 Manila time.</sub>
