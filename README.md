@@ -23,8 +23,8 @@ talaan-replica            0/1    Completed         3         2d
 talaan-gateway            0/1    Completed         1         2d
 talaan-mcp                0/1    Completed         1         2d
 talaan-migrate            0/1    Completed         1         2d
-talaan-web-tailwind       0/1    Completed         3         2d
-talaan-web                0/1    Completed         2         2d
+talaan-web-tailwind       0/1    Completed         3         3d
+talaan-web                0/1    Completed         2         3d
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-24 08:54 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-24 14:50 Manila time.</sub>
