@@ -4,10 +4,10 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: pushing to aice09/ceph-operations-handbook-repository (1d ago)
+currently: pushing to aice09/ceph-operations-handbook-repository (2d ago)
 
 carl@homelab:~$ cat ~/.motd
-uptime is a lifestyle, sleep is optional.
+0 bugs in production because nobody is awake to make them.
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,8 +17,8 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-kubesleep                 1/1    Running           2         3h
-ceph-operations-handbook- 1/1    Running           0         1d
+kubesleep                 1/1    Running           2         5h
+ceph-operations-handbook- 0/1    Completed         0         2d
 talaan-proxy              0/1    Completed         1         3d
 talaan-replica            0/1    Completed         3         3d
 talaan-gateway            0/1    Completed         1         3d
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-25 02:43 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-25 04:09 Manila time.</sub>
