@@ -20,8 +20,8 @@ NAME                      READY  STATUS            RESTARTS  AGE
 ceph-operations-handbook- 1/1    Running           0         1d
 talaan-proxy              0/1    Completed         1         2d
 talaan-replica            0/1    Completed         3         2d
-talaan-gateway            0/1    Completed         1         2d
-talaan-mcp                0/1    Completed         1         2d
+talaan-gateway            0/1    Completed         1         3d
+talaan-mcp                0/1    Completed         1         3d
 talaan-migrate            0/1    Completed         1         3d
 talaan-web-tailwind       0/1    Completed         3         3d
 talaan-web                0/1    Completed         2         3d
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-24 19:28 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-24 22:28 Manila time.</sub>
