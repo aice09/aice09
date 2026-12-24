@@ -7,7 +7,7 @@ homelabber · tech researcher · open-source contributor
 currently: pushing to aice09/ceph-operations-handbook-repository (1d ago)
 
 carl@homelab:~$ cat ~/.motd
-it is 2am in manila, silence the pager before he wakes
+coffee in, YAML out.
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -38,7 +38,7 @@ drwxr-xr-x    2 repos  go-template/
 drwxr-xr-x    ∞ cups   coffee/        # the real runtime
 
 carl@homelab:~$ uptime
-up 4,041 days on github · 108 public repos · 0 regrets (approx.)
+up 4,042 days on github · 108 public repos · 0 regrets (approx.)
 
 carl@homelab:~$ ./pet --play
 the bot above watches my repos: releases, PRs, pushes, bug labels. click it to play.
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-24 04:43 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-24 08:20 Manila time.</sub>
