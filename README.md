@@ -7,7 +7,7 @@ homelabber · tech researcher · open-source contributor
 currently: pushing to aice09/ceph-operations-handbook-repository (1d ago)
 
 carl@homelab:~$ cat ~/.motd
-coffee in, YAML out.
+eight in the morning and sixty seven prs waiting.
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-24 08:20 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-24 08:54 Manila time.</sub>
