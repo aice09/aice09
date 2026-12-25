@@ -17,13 +17,13 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-aninipot                  1/1    Running           1         11h
-kubesleep                 1/1    Running           2         21h
+aninipot                  1/1    Running           1         14h
+kubesleep                 1/1    Running           2         1d
 ceph-operations-handbook- 0/1    Completed         0         2d
 talaan-proxy              0/1    Completed         1         3d
-talaan-replica            0/1    Completed         3         3d
-talaan-gateway            0/1    Completed         1         3d
-talaan-mcp                0/1    Completed         1         3d
+talaan-replica            0/1    Completed         3         4d
+talaan-gateway            0/1    Completed         1         4d
+talaan-mcp                0/1    Completed         1         4d
 talaan-migrate            0/1    Completed         1         4d
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-25 20:41 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-25 23:43 Manila time.</sub>
