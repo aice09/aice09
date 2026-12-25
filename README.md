@@ -7,7 +7,7 @@ homelabber · tech researcher · open-source contributor
 currently: pushing to aice09/ceph-operations-handbook-repository (2d ago)
 
 carl@homelab:~$ cat ~/.motd
-seventy pull requests walk into a cluster, none merge
+uptime is a lifestyle, sleep is optional.
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,14 +17,14 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-aninipot                  1/1    Running           1         14h
+plm-platform              1/1    Running           8         2h
+aninipot                  1/1    Running           1         18h
 kubesleep                 1/1    Running           2         1d
 ceph-operations-handbook- 0/1    Completed         0         2d
-talaan-proxy              0/1    Completed         1         3d
+talaan-proxy              0/1    Completed         1         4d
 talaan-replica            0/1    Completed         3         4d
 talaan-gateway            0/1    Completed         1         4d
 talaan-mcp                0/1    Completed         1         4d
-talaan-migrate            0/1    Completed         1         4d
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -34,7 +34,7 @@ drwxr-xr-x    7 repos  html/
 drwxr-xr-x    6 repos  javascript/
 drwxr-xr-x    5 repos  powershell/
 drwxr-xr-x    4 repos  typescript/
-drwxr-xr-x    2 repos  go-template/
+drwxr-xr-x    2 repos  go/
 drwxr-xr-x    ∞ cups   coffee/        # the real runtime
 
 carl@homelab:~$ uptime
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-25 23:43 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-26 03:02 Manila time.</sub>
