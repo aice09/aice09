@@ -7,7 +7,7 @@ homelabber · tech researcher · open-source contributor
 currently: pushing to aice09/ceph-operations-handbook-repository (2d ago)
 
 carl@homelab:~$ cat ~/.motd
-cup #4. the cluster is stable. i am not.
+seventy pull requests walk into a cluster, none merge
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-25 13:54 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-25 14:06 Manila time.</sub>
