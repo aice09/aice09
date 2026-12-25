@@ -7,7 +7,7 @@ homelabber · tech researcher · open-source contributor
 currently: pushing to aice09/ceph-operations-handbook-repository (3d ago)
 
 carl@homelab:~$ cat ~/.motd
-5am uptime check: 0 bugs, 71 prs, 1 snoring human.
+morning at 7am: 71 prs knocking and the kettle is whistling
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,8 +17,8 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-plm-platform              1/1    Running           8         5h
-aninipot                  1/1    Running           1         20h
+plm-platform              1/1    Running           8         7h
+aninipot                  1/1    Running           1         22h
 kubesleep                 1/1    Running           2         1d
 ceph-operations-handbook- 0/1    Completed         0         3d
 talaan-proxy              0/1    Completed         1         4d
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-26 05:19 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-26 07:23 Manila time.</sub>
