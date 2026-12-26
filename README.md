@@ -17,7 +17,7 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-plm-platform              1/1    Running           8         13h
+plm-platform              1/1    Running           8         17h
 aninipot                  1/1    Running           1         1d
 kubesleep                 1/1    Running           2         1d
 ceph-operations-handbook- 0/1    Completed         0         3d
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-26 13:51 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-26 17:48 Manila time.</sub>
