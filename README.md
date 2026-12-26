@@ -17,8 +17,8 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-plm-platform              1/1    Running           8         7h
-aninipot                  1/1    Running           1         22h
+plm-platform              1/1    Running           8         11h
+aninipot                  1/1    Running           1         1d
 kubesleep                 1/1    Running           2         1d
 ceph-operations-handbook- 0/1    Completed         0         3d
 talaan-proxy              0/1    Completed         1         4d
@@ -38,7 +38,7 @@ drwxr-xr-x    2 repos  go/
 drwxr-xr-x    ∞ cups   coffee/        # the real runtime
 
 carl@homelab:~$ uptime
-up 4,043 days on github · 108 public repos · 0 regrets (approx.)
+up 4,044 days on github · 108 public repos · 0 regrets (approx.)
 
 carl@homelab:~$ ./pet --play
 the bot above watches my repos: releases, PRs, pushes, bug labels. click it to play.
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-26 07:23 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-26 11:09 Manila time.</sub>
