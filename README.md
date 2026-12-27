@@ -7,7 +7,7 @@ homelabber · tech researcher · open-source contributor
 currently: opening PRs on talaan-dev/talaan-core (6h ago)
 
 carl@homelab:~$ cat ~/.motd
-night shift: just me and the fans.
+it is 4am in manila. even the nodes are snoring.
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-28 04:42 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-28 04:46 Manila time.</sub>
