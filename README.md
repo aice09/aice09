@@ -4,10 +4,10 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: pushing to aice09/ceph-operations-handbook-repository (4d ago)
+currently: commenting on talaan-dev/talaan-api (1h ago)
 
 carl@homelab:~$ cat ~/.motd
-cup #4. the cluster is stable. i am not.
+71 open prs and 0 bugs, our label maker is working overtime
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,14 +17,14 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
+talaan-api                1/1    Running           3         1h
 plm-platform              1/1    Running           8         1d
-aninipot                  1/1    Running           1         1d
+aninipot                  0/1    Completed         1         2d
 kubesleep                 0/1    Completed         2         2d
 ceph-operations-handbook- 0/1    Completed         0         4d
 talaan-proxy              0/1    Completed         1         5d
 talaan-replica            0/1    Completed         3         5d
 talaan-gateway            0/1    Completed         1         5d
-talaan-mcp                0/1    Completed         1         5d
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -38,7 +38,7 @@ drwxr-xr-x    2 repos  go/
 drwxr-xr-x    ∞ cups   coffee/        # the real runtime
 
 carl@homelab:~$ uptime
-up 4,044 days on github · 108 public repos · 0 regrets (approx.)
+up 4,045 days on github · 108 public repos · 0 regrets (approx.)
 
 carl@homelab:~$ ./pet --play
 the bot above watches my repos: releases, PRs, pushes, bug labels. click it to play.
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-27 07:44 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-27 10:32 Manila time.</sub>
