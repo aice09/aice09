@@ -4,10 +4,10 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: commenting on talaan-dev/talaan-replica (2h ago)
+currently: commenting on talaan-dev/talaan-replica (3h ago)
 
 carl@homelab:~$ cat ~/.motd
-merged. shipped. nobody touch prod.
+talaan-replica got a label while normal folks sleep
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,10 +17,10 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-talaan-replica            1/1    Running           3         2h
-talaan-web-tailwind       1/1    Running           3         11h
-talaan-web                1/1    Running           2         12h
-talaan-ldap               1/1    Running           3         19h
+talaan-replica            1/1    Running           3         3h
+talaan-web-tailwind       1/1    Running           3         13h
+talaan-web                1/1    Running           2         14h
+talaan-ldap               1/1    Running           3         21h
 talaan-core               1/1    Running           3         1d
 talaan-webhook            1/1    Running           4         1d
 talaan-scim               1/1    Running           3         1d
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-29 01:19 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-29 03:02 Manila time.</sub>
