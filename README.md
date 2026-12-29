@@ -20,7 +20,7 @@ NAME                      READY  STATUS            RESTARTS  AGE
 talaan-replica            1/1    Running           3         1d
 talaan-web-tailwind       1/1    Running           3         1d
 talaan-web                1/1    Running           2         1d
-talaan-ldap               1/1    Running           3         1d
+talaan-ldap               0/1    Completed         3         2d
 talaan-core               0/1    Completed         3         2d
 talaan-webhook            0/1    Completed         4         2d
 talaan-scim               0/1    Completed         3         2d
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-30 00:35 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-30 06:13 Manila time.</sub>
