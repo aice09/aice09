@@ -4,10 +4,10 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: tinkering with talaan-dev/talaan-replica (9h ago)
+currently: tinkering with talaan-dev/talaan-replica (11h ago)
 
 carl@homelab:~$ cat ~/.motd
-coffee in, YAML out.
+seventy-three prs walk into a cluster. none merge.
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,14 +17,14 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-talaan-replica            1/1    Running           3         9h
-talaan-web-tailwind       1/1    Running           3         19h
-talaan-web                1/1    Running           2         20h
+talaan-replica            1/1    Running           3         11h
+talaan-web-tailwind       1/1    Running           3         21h
+talaan-web                1/1    Running           2         22h
 talaan-ldap               1/1    Running           3         1d
 talaan-core               1/1    Running           3         1d
 talaan-webhook            1/1    Running           4         1d
 talaan-scim               1/1    Running           3         1d
-talaan-api                1/1    Running           3         1d
+talaan-api                0/1    Completed         3         2d
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-29 09:14 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-29 11:00 Manila time.</sub>
