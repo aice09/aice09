@@ -4,10 +4,10 @@
 carl@homelab:~$ whoami
 carl angelo nievarez  ·  🇵🇭 philippines  ·  @MicrochipTech
 homelabber · tech researcher · open-source contributor
-currently: commenting on talaan-dev/talaan-replica (3h ago)
+currently: tinkering with talaan-dev/talaan-replica (9h ago)
 
 carl@homelab:~$ cat ~/.motd
-talaan-replica got a label while normal folks sleep
+coffee in, YAML out.
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,10 +17,10 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-talaan-replica            1/1    Running           3         3h
-talaan-web-tailwind       1/1    Running           3         13h
-talaan-web                1/1    Running           2         14h
-talaan-ldap               1/1    Running           3         21h
+talaan-replica            1/1    Running           3         9h
+talaan-web-tailwind       1/1    Running           3         19h
+talaan-web                1/1    Running           2         20h
+talaan-ldap               1/1    Running           3         1d
 talaan-core               1/1    Running           3         1d
 talaan-webhook            1/1    Running           4         1d
 talaan-scim               1/1    Running           3         1d
@@ -38,7 +38,7 @@ drwxr-xr-x    2 repos  go/
 drwxr-xr-x    ∞ cups   coffee/        # the real runtime
 
 carl@homelab:~$ uptime
-up 4,046 days on github · 108 public repos · 0 regrets (approx.)
+up 4,047 days on github · 108 public repos · 0 regrets (approx.)
 
 carl@homelab:~$ ./pet --play
 the bot above watches my repos: releases, PRs, pushes, bug labels. click it to play.
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-29 03:02 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-29 09:14 Manila time.</sub>
