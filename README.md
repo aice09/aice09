@@ -24,7 +24,7 @@ talaan-ldap               0/1    Completed         3         2d
 talaan-core               0/1    Completed         3         2d
 talaan-webhook            0/1    Completed         4         2d
 talaan-scim               0/1    Completed         3         2d
-talaan-api                0/1    Completed         3         2d
+talaan-api                0/1    Completed         3         3d
 
 carl@homelab:~$ ls -l ~/daily-drivers   # counted from my repos, not my ego
 drwxr-xr-x   16 repos  rust/
@@ -38,7 +38,7 @@ drwxr-xr-x    2 repos  go/
 drwxr-xr-x    ∞ cups   coffee/        # the real runtime
 
 carl@homelab:~$ uptime
-up 4,047 days on github · 108 public repos · 0 regrets (approx.)
+up 4,048 days on github · 108 public repos · 0 regrets (approx.)
 
 carl@homelab:~$ ./pet --play
 the bot above watches my repos: releases, PRs, pushes, bug labels. click it to play.
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-30 06:22 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2026-12-30 10:49 Manila time.</sub>
