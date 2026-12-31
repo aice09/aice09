@@ -7,7 +7,7 @@ homelabber · tech researcher · open-source contributor
 currently: tinkering with talaan-dev/talaan-replica (3d ago)
 
 carl@homelab:~$ cat ~/.motd
-uptime is high, sleep is low, 73 prs waiting in queue
+uptime is a lifestyle, sleep is optional.
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2027-01-01 00:24 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2027-01-01 02:12 Manila time.</sub>
