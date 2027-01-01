@@ -7,7 +7,7 @@ homelabber · tech researcher · open-source contributor
 currently: tinkering with talaan-dev/talaan-replica (4d ago)
 
 carl@homelab:~$ cat ~/.motd
-3am in manila means uptime is either 100% or on fire
+dawn in manila, 74 prs waiting, coffee pot brewing.
 
 carl@homelab:~$ cat ~/about.txt
 - i love homelabbing. my electricity bill and i are no longer on speaking terms.
@@ -17,11 +17,11 @@ carl@homelab:~$ cat ~/about.txt
 
 carl@homelab:~$ kubectl get pods -n lab   # my repos, as pods. restarts = open issues. don't judge.
 NAME                      READY  STATUS            RESTARTS  AGE
-plm-platform              1/1    Running           9         3h
+plm-platform              1/1    Running           9         5h
 talaan-replica            0/1    Completed         3         4d
 talaan-web-tailwind       0/1    Completed         3         4d
 talaan-web                0/1    Completed         2         4d
-talaan-ldap               0/1    Completed         3         4d
+talaan-ldap               0/1    Completed         3         5d
 talaan-core               0/1    Completed         3         5d
 talaan-webhook            0/1    Completed         4         5d
 talaan-scim               0/1    Completed         3         5d
@@ -48,4 +48,4 @@ looking for someone who loves infra, open source and reading the manual?
 → linkedin: https://www.linkedin.com/in/carlangelonievarez/ (terminals can't click, i tried)
 ```
 
-<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2027-01-02 03:52 Manila time.</sub>
+<sub>this README rewrites itself every few hours, the bot every few minutes. last refresh: 2027-01-02 06:17 Manila time.</sub>
